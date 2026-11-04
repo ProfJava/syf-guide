@@ -7,12 +7,11 @@
  * so the deck works offline like every other extension page.
  * Print = one landscape page per slide, so «Print» is also «save as PDF». */
 
-@font-face { font-family: 'SYF Head'; font-weight: 700; font-display: swap; src: url(../fonts/alexandria-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: 'SYF Head'; font-weight: 700; font-display: swap; src: url(../fonts/alexandria-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
-@font-face { font-family: 'SYF Body'; font-weight: 400; font-display: swap; src: url(../fonts/readexpro-arabic-400.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: 'SYF Body'; font-weight: 700; font-display: swap; src: url(../fonts/readexpro-arabic-700.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: 'SYF Body'; font-weight: 400; font-display: swap; src: url(../fonts/readexpro-latin-400.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
-@font-face { font-family: 'SYF Body'; font-weight: 700; font-display: swap; src: url(../fonts/readexpro-latin-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
+/* v0.206.0: one variable file per subset (the -400/-700 copies were byte-identical) */
+@font-face { font-family: 'SYF Head'; font-weight: 400 700; font-display: swap; src: url(../fonts/alexandria-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'SYF Head'; font-weight: 400 700; font-display: swap; src: url(../fonts/alexandria-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
+@font-face { font-family: 'SYF Body'; font-weight: 400 700; font-display: swap; src: url(../fonts/readexpro-arabic.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: 'SYF Body'; font-weight: 400 700; font-display: swap; src: url(../fonts/readexpro-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+2212; }
 
 :root {
   --brand: #457364; --brand-2: #2f5a4d; --gold: #c9a45c;
@@ -22,6 +21,12 @@
   --hero-1: #0d2621; --hero-2: #1e4a3e; --hero-ink: #eef6f2;
   --key-bg: #ffffff; --key-edge: #cfd6df;
   --acc: var(--brand);
+  /* the extension's glass signature (rail.css .syfs-win-head): a specular hairline on
+     top of ONE tone — no diagonal ramps, no coloured glows, no side stripes */
+  --hl: inset 0 1px 0 rgba(255, 255, 255, .7);
+  --sheen: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0) 40%);
+  --pane-hl: inset 0 1px 0 rgba(255, 255, 255, .34), inset 0 -1px 0 rgba(0, 0, 0, .14);
+  --lift: 0 10px 24px -14px rgba(15, 23, 42, .45);
   color-scheme: light;
 }
 /* ⚠️ light is the default whatever the OS says (project rule); dark only on the toggle */
@@ -30,6 +35,8 @@
   --bg: #0f1419; --card: #171e26; --glass: rgba(23, 30, 38, .72);
   --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7), 0 8px 20px -12px rgba(0, 0, 0, .5);
   --key-bg: #1f2833; --key-edge: #36414e;
+  --hl: inset 0 1px 0 rgba(255, 255, 255, .06);
+  --lift: 0 10px 24px -14px rgba(0, 0, 0, .7);
   color-scheme: dark;
 }
 
@@ -61,8 +68,8 @@ h1, h2, h3 { font-family: 'SYF Head', 'SYF Body', system-ui, sans-serif; font-we
 .s-brand { display: flex; align-items: center; gap: 10px; margin-inline-end: auto; font-family: 'SYF Head', sans-serif; font-weight: 700; font-size: 15px; }
 .s-logo {
   width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2)); color: #fff; font-size: 15px;
-  box-shadow: 0 6px 14px -6px var(--brand);
+  background: var(--sheen), var(--brand); color: #fff; font-size: 15px;
+  box-shadow: var(--pane-hl);
 }
 .s-top a, .s-top button, .s-top select {
   font: inherit; font-size: 13px; color: var(--ink); background: var(--card);
@@ -132,7 +139,6 @@ h1, h2, h3 { font-family: 'SYF Head', 'SYF Body', system-ui, sans-serif; font-we
 .s-shot:has(.s-views) { grid-template-rows: minmax(0, 1fr) auto; }
 .s-shot:has(.s-views) img { max-height: calc(100vh - 300px); }
 @keyframes s-float { to { transform: translateY(-8px); } }
-@keyframes s-pulse { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.25); opacity: 0; } }
 
 .s-crumb { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mut); background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 6px; backdrop-filter: blur(8px); }
 .s-crumb .ic { width: 22px; height: 22px; padding: 4px; border-radius: 7px; background: var(--acc); color: #fff; }
@@ -141,8 +147,8 @@ h1, h2, h3 { font-family: 'SYF Head', 'SYF Body', system-ui, sans-serif; font-we
 .s-head { display: flex; align-items: center; gap: 16px; margin: 16px 0 6px; }
 .s-tile {
   position: relative; flex: none; width: 68px; height: 68px; padding: 16px; border-radius: 20px; color: #fff;
-  background: linear-gradient(140deg, color-mix(in oklab, var(--acc) 80%, #fff), var(--acc) 55%, color-mix(in oklab, var(--acc) 70%, #000));
-  box-shadow: 0 14px 28px -12px var(--acc), inset 0 1px 0 rgba(255, 255, 255, .35);
+  background: var(--sheen), var(--acc);
+  box-shadow: var(--pane-hl), var(--lift);
 }
 .s-head h2 { font-size: clamp(26px, 3.1vw, 40px); line-height: 1.25; margin: 0; }
 .s-tag { font-size: 12.5px; color: var(--mut); display: block; margin-top: 2px; }
@@ -152,7 +158,7 @@ h1, h2, h3 { font-family: 'SYF Head', 'SYF Body', system-ui, sans-serif; font-we
 .s-steps li {
   counter-increment: st; position: relative; font-size: clamp(14px, 1.22vw, 16.5px); line-height: 1.7;
   padding: 10px 14px; padding-inline-start: 52px; border-radius: 14px;
-  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px);
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px); box-shadow: var(--hl);
 }
 .s-steps li::before {
   content: counter(st); position: absolute; inset-inline-start: 12px; top: 10px;
@@ -263,25 +269,17 @@ kbd {
 .on .s-hero-in { animation: s-rise .9s cubic-bezier(.2, .8, .2, 1) .15s both; }
 .s-kick { font-size: 13px; letter-spacing: 2.5px; color: var(--gold); }
 .s-hero h1 {
-  font-size: clamp(46px, 6.6vw, 100px); margin: 12px 0 14px; line-height: 1.08;
-  background: linear-gradient(180deg, #ffffff, #b9d9cc); -webkit-background-clip: text; background-clip: text; color: transparent;
+  font-size: clamp(46px, 6.6vw, 100px); margin: 12px 0 14px; line-height: 1.08; color: var(--hero-ink);
 }
 .s-hero p { margin: 0 auto 26px; font-size: clamp(15px, 1.45vw, 19px); color: #a9bfb6; max-width: 50ch; line-height: 1.85; }
 .s-go {
   font: inherit; font-weight: 700; font-size: 15px; color: #fff; cursor: pointer;
   padding: 12px 28px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22);
-  background: linear-gradient(120deg, color-mix(in oklab, var(--brand) 70%, #fff), var(--brand) 55%, var(--brand-2));
-  box-shadow: 0 14px 40px -10px var(--brand), inset 0 1px 0 rgba(255, 255, 255, .25);
-  position: relative; isolation: isolate;
+  background: var(--sheen), var(--brand);
+  box-shadow: var(--pane-hl), 0 10px 24px -12px rgba(0, 0, 0, .55);
+  transition: background-color .18s;
 }
-/* the glow breathes through OPACITY on a pseudo-element — animating box-shadow itself
-   repaints every frame, right in the middle of the moving wall */
-.s-go::before {
-  content: ''; position: absolute; inset: -6px; border-radius: inherit; z-index: -1;
-  background: var(--brand); filter: blur(14px); opacity: .35; will-change: opacity;
-}
-.on .s-go::before { animation: s-glow 2.6s ease-in-out infinite; }
-@keyframes s-glow { 50% { opacity: .75; } }
+.s-go:hover { background-color: var(--brand-2); }
 .s-stats { margin-top: 22px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; color: #a9bfb6; font-size: 14px; }
 .s-stats b { color: #fff; font-family: 'SYF Head', sans-serif; font-size: 20px; margin-inline-end: 5px; }
 .s-hint { margin-top: 18px; font-size: 12px; color: rgba(238, 246, 242, .5); }
@@ -295,7 +293,7 @@ kbd {
 .s-toc-cols { columns: 5 200px; column-gap: 12px; }
 .s-toc-cat {
   break-inside: avoid; margin: 0 0 12px; padding: 6px; border-radius: 16px;
-  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px);
+  background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px); box-shadow: var(--hl);
 }
 .on .s-toc-cat { animation: s-rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(150ms + var(--i) * 50ms); }
 .s-toc-cat button {
@@ -317,12 +315,9 @@ kbd {
 .s-div .s-in { display: grid; place-items: center; text-align: center; align-content: center; gap: 6px; }
 .s-big {
   position: relative; display: block; width: clamp(96px, 14vmin, 132px); aspect-ratio: 1; padding: clamp(24px, 3.5vmin, 34px); border-radius: 32%; margin: 0 auto 10px; color: #fff;
-  background: linear-gradient(140deg, color-mix(in oklab, var(--acc) 75%, #fff), var(--acc) 55%, color-mix(in oklab, var(--acc) 65%, #000));
-  box-shadow: 0 30px 60px -20px var(--acc);
+  background: var(--sheen), var(--acc);
+  box-shadow: var(--pane-hl), var(--lift);
 }
-.s-big::before, .s-big::after { content: ''; position: absolute; inset: -18px; border-radius: 38%; border: 2px solid color-mix(in oklab, var(--acc) 45%, transparent); }
-.on .s-big::before { animation: s-pulse 2.8s ease-out infinite; }
-.on .s-big::after { animation: s-pulse 2.8s ease-out 1.4s infinite; }
 .s-div h2 { font-size: clamp(34px, 5vw, 62px); margin: 8px 0 0; line-height: 1.15; }
 .s-div .s-sub { color: var(--mut); font-size: 17px; margin: 0 0 6px; }
 .s-div .s-combo { justify-content: center; margin: 6px 0 22px; }
@@ -330,22 +325,22 @@ kbd {
 .s-grid button {
   font: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer; width: 104px; padding: 12px 6px 10px; border-radius: 16px;
   display: grid; justify-items: center; gap: 6px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px);
-  transition: transform .18s, border-color .18s;
+  box-shadow: var(--hl); transition: transform .18s, border-color .18s;
 }
 .s-grid button:hover { transform: translateY(-3px); border-color: var(--acc); }
-.s-grid .ic { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--acc); color: #fff; box-shadow: 0 8px 16px -8px var(--acc); }
+.s-grid .ic { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: var(--sheen), var(--acc); color: #fff; box-shadow: var(--pane-hl); }
 .on .s-grid button { animation: s-pop .5s cubic-bezier(.2, 1.4, .4, 1) both; animation-delay: calc(300ms + var(--i) * 45ms); }
 
 /* ===== list slides: quick links + settings ===== */
 .s-list-h { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
 .s-list-h h2 { margin: 0; font-size: clamp(24px, 3vw, 38px); line-height: 1.2; }
-.s-emoji { flex: none; width: 60px; height: 60px; display: grid; place-items: center; font-size: 28px; border-radius: 18px; background: linear-gradient(140deg, color-mix(in oklab, var(--acc) 30%, var(--card)), color-mix(in oklab, var(--acc) 12%, var(--card))); border: 1px solid color-mix(in oklab, var(--acc) 30%, var(--line)); }
+.s-emoji { flex: none; width: 60px; height: 60px; display: grid; place-items: center; font-size: 28px; border-radius: 18px; background: color-mix(in oklab, var(--acc) 16%, var(--card)); border: 1px solid color-mix(in oklab, var(--acc) 30%, var(--line)); box-shadow: var(--hl); }
 .s-where { display: inline-flex; align-items: center; gap: 8px; margin: 6px 0 20px; font-size: 13.5px; color: var(--mut); background: var(--glass); border: 1px solid var(--line); border-radius: 12px; padding: 6px 12px; }
 .s-where b { color: var(--acc); }
 .s-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 .s-card {
   padding: 14px 16px; border-radius: 16px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px);
-  border-inline-start: 4px solid var(--acc);
+  box-shadow: var(--hl);
 }
 .s-card h3 { margin: 0 0 4px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
 .s-card h3 .ic { width: 26px; height: 26px; padding: 5px; border-radius: 8px; background: var(--acc); color: #fff; flex: none; }

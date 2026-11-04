@@ -11,7 +11,12 @@
  *
  * ⛔ No innerHTML: text goes in with textContent. Icons are SVG strings from our own
  * source (guide-meta.js); they are parsed as XML with DOMParser and imported, so a
- * malformed or hostile string can never become script or HTML markup. */
+ * malformed or hostile string can never become script or HTML markup.
+ *
+ * v0.210.0 (phase 22): pictures through SYF_GUIDE_IMG (guide-data.js — English shots in
+ * guide-img/en/*.webp, the Arabic one while a shot is missing), alt text that says what
+ * the picture shows, a «تجريبي» / "Beta" chip from guide-meta.js beta (the rail's own
+ * flag), and the language link keeps the slide you are on. */
 (function () {
   'use strict';
 
@@ -29,7 +34,7 @@
     cover: 'الغلاف', open: 'افتحها من لوحة المفاتيح', catKeys: 'افتح الفئة من لوحة المفاتيح',
     chord: 'اضغط {0} ثم {1} ثم {2} — الحروف تظهر على الشاشة بعد {0}، وتعمل بلوحة المفاتيح العربية أيضًا.',
     catChord: 'اضغط {0} ثم {1} لتظهر أدوات الفئة بحروفها.',
-    fixed: 'اختصار ثابت يعمل في أي صفحة ما دمت لا تكتب داخل حقل.',
+    fixed: 'اختصار جاهز يعمل في أي صفحة ما دمت لا تكتب داخل حقل — غيّره أو احذفه من ⚙ ← ⌨ المفاتيح.',
     off: '⚠️ مخفيّة في التثبيت الجديد — أظهرها من ⚙ ← 🧩 الأدوات فيعمل اختصارها.',
     none: 'لا اختصار افتراضيًا — عيّن واحدًا من ⚙ ← ⌨ المفاتيح.',
     iconIs: 'أيقونتها في الشريط', inCat: 'في فئة', rail: 'الشريط',
@@ -37,27 +42,30 @@
     setHow: 'أين تجد الإعدادات؟', where: 'المكان:', pinHint: 'كل رقم على الصورة يقابل شرحه هنا',
     slide: 'شريحة', light: 'الوضع الفاتح', dark: 'الوضع الداكن',
     toc: 'الفهرس', tocSub: 'كل الفئات والأدوات في مكان واحد — انقر أيّ سطر لتذهب إلى شريحته، والرقم بجانبه هو رقم الشريحة.',
-    mainView: 'الواجهة', views: 'شاشات الأداة'
+    mainView: 'الواجهة', views: 'شاشات الأداة', beta: 'تجريبي',
+    altTool: 'نافذة «{0}» — {1}. {2}', altSet: 'شاشة «{0}» وعلى كل إعداد فيها رقم يقابل شرحه بجانبها.'
   } : {
     title: 'User guide', kick: 'SYF TOOLS · YOUR BROWSER TOOLBOX',
     sub: 'Everything you need while browsing, in one bar at the edge of the screen. Meet every tool, its icon, the shortcut that opens it and the steps to use it — then tune the extension with a clear explanation of every setting.',
     tools: 'tools', cats: 'categories', sets: 'settings screens', go: 'Start the tour',
     hint: 'Arrows or Space to move · F for full screen · click any icon to jump to it',
     count: '{0} tools',
-    shorts: 'One-click tools', shortsSub: 'They work with one click on the rail and open no window to picture — what each does and how to use it is under its card.',
+    shorts: 'One-click tools', shortsSub: 'They work with one click on the bar and open no window to picture — what each does and how to use it is under its card.',
     cover: 'Cover', open: 'Open it from the keyboard', catKeys: 'Open the category from the keyboard',
     chord: 'Press {0}, then {1}, then {2} — the letters appear on screen after {0}, and work on an Arabic layout too.',
     catChord: 'Press {0}, then {1}, to see the category\'s tools with their letters.',
-    fixed: 'A fixed shortcut that works on any page while you are not typing in a field.',
+    fixed: 'A ready-made shortcut that works on any page while you are not typing in a field — change or remove it from ⚙ → ⌨ Keys.',
     off: '⚠️ Hidden on a fresh install — show it from ⚙ → 🧩 Tools and its shortcut works.',
     none: 'No default shortcut — assign one from ⚙ → ⌨ Keys.',
-    iconIs: 'Its icon on the rail', inCat: 'in', rail: 'Rail',
+    iconIs: 'Its icon on the bar', inCat: 'in', rail: 'Bar',
     setTitle: 'Settings', setSub: 'Every setting in the extension and exactly what it does.',
     setHow: 'Where are the settings?', where: 'Where:', pinHint: 'Each number on the picture matches its explanation here',
     slide: 'slide', light: 'Light mode', dark: 'Dark mode',
     toc: 'Contents', tocSub: 'Every category and tool in one place — click any line to jump to its slide; the number beside it is the slide number.',
-    mainView: 'Main view', views: 'Tool screens'
+    mainView: 'Main view', views: 'Tool screens', beta: 'Beta',
+    altTool: 'The “{0}” window — {1}. {2}', altSet: 'The “{0}” screen, with a number on each setting that matches its explanation beside it.'
   };
+  var IMG = window.SYF_GUIDE_IMG;
   var VIEWS = window.SYF_GUIDE_VIEWS || {};
   var BARE_PER = 6;
   /* A tool with tabs/modes has more than one screen: the extra pictures are
@@ -74,8 +82,8 @@
       b.setAttribute('aria-pressed', String(i === 0));
       b.addEventListener('click', function (e) {
         e.stopPropagation();
-        img.src = 'guide-img/' + v[0] + '.png';
-        img.alt = t[LANG].n + ' — ' + b.textContent;
+        IMG.set(img, v[0], LANG);
+        img.alt = fmt(UI.altTool, t[LANG].n, b.textContent, t[LANG].w);
         box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       });
       box.appendChild(b);
@@ -88,6 +96,17 @@
     if (cls) e.className = cls;
     if (text != null) e.textContent = text;
     return e;
+  }
+  /* p22 #21 — the rail's beta flag, as a chip. Inline because guide-slides.css is shared
+     with the syf-guide site; colours are the page's own tokens only. */
+  function betaChip(small) {
+    var b = el('span', 's-beta', UI.beta);
+    /* small: the contents row, where every pixel is the tool's name */
+    b.style.cssText = 'display:inline-block;vertical-align:middle;flex:none;border-radius:999px;' +
+      (small ? 'margin-inline-start:4px;padding:0 5px;font-size:10.5px;' : 'margin-inline-start:8px;padding:1px 8px;font-size:12px;') +
+      'font-weight:700;line-height:1.5;white-space:nowrap;color:var(--ink);' +
+      'background:color-mix(in oklab, var(--gold) 26%, var(--card));border:1px solid var(--gold)';
+    return b;
   }
   var parser = new DOMParser();
   function icon(svg, cls) {
@@ -118,6 +137,7 @@
   var catName = {};
   CATS.forEach(function (c) { catName[c.id] = c[LANG]; });
   function tm(id) { return META.tools[id] || {}; }
+  function beta(id) { return !!tm(id).beta; }
 
   function slide(cls, id, cat, label) {
     var s = el('section', 's-slide ' + cls);
@@ -258,7 +278,8 @@
     var bareT = [];
     mine.forEach(function (t) {
       if (!t.img) { bareT.push(t[LANG].n); return; }
-      tocRow(box, 's-toc-t', icon(tm(t.id).icon), t[LANG].n, 'tool-' + t.id);
+      var tr = tocRow(box, 's-toc-t', icon(tm(t.id).icon), t[LANG].n, 'tool-' + t.id);
+      if (beta(t.id)) { tr.insertBefore(betaChip(1), tr.querySelector('.s-toc-dots')); tr.title += ' · ' + UI.beta; }
     });
     if (bareT.length) {
       var lr = tocRow(box, 's-toc-t', el('span', 'ic s-toc-emo', '🔗'), UI.shorts + ' · ' + bareT.length, 'cat-' + cat.id + '-links');
@@ -303,6 +324,7 @@
       b.type = 'button'; b.style.setProperty('--i', i);
       b.appendChild(icon(tm(t.id).icon));
       b.appendChild(el('span', null, t[LANG].n));
+      if (beta(t.id)) b.appendChild(betaChip());
       b.addEventListener('click', jumpTo('tool-' + t.id));
       grid.appendChild(b);
     });
@@ -323,10 +345,10 @@
       /* only a tool WITH a picture gets its own slide — the rest are cards (below) */
       var shot = el('div', 's-shot');
       var img = document.createElement('img');
-      img.src = 'guide-img/' + t.id + '.png';
-      img.alt = d.n;
       img.decoding = 'async';
       img.loading = 'lazy';
+      img.alt = fmt(UI.altTool, d.n, UI.mainView, d.w);
+      IMG.set(img, t.id, LANG);
       shot.appendChild(img);
       if (VIEWS[t.id]) shot.appendChild(viewChips(img, t, 's-views'));
       wrap.appendChild(rise(shot, 0));
@@ -343,8 +365,9 @@
       tile.title = UI.iconIs;
       head.appendChild(tile);
       var hh = el('div');
-      hh.appendChild(el('h2', null, d.n));
-      hh.appendChild(el('span', 's-tag', '↖ ' + UI.iconIs + ' — ' + UI.inCat + ' «' + cat[LANG] + '»'));
+      var h2 = hh.appendChild(el('h2', null, d.n));
+      if (beta(t.id)) h2.appendChild(betaChip());
+      hh.appendChild(el('span', 's-tag', '↖ ' + UI.iconIs + ' — ' + UI.inCat + (AR ? ' «' + cat[LANG] + '»' : ' “' + cat[LANG] + '”')));
       head.appendChild(hh);
       tx.appendChild(rise(head, 2));
       tx.appendChild(rise(el('p', 's-what', d.w), 3));
@@ -357,7 +380,7 @@
       wrap.appendChild(tx);
       inner.appendChild(wrap);
 
-      var op = el('option', null, d.n); op.value = 'tool-' + t.id; grp.appendChild(op);
+      var op = el('option', null, d.n + (beta(t.id) ? ' · ' + UI.beta : '')); op.value = 'tool-' + t.id; grp.appendChild(op);
     });
 
     /* tools with no panel to picture (links, launchers): cards with their steps,
@@ -378,6 +401,7 @@
         var h3 = el('h3');
         h3.appendChild(icon(tm(t.id).icon));
         h3.appendChild(document.createTextNode(t[LANG].n));
+        if (beta(t.id)) h3.appendChild(betaChip());
         c.appendChild(h3);
         c.appendChild(el('p', null, t[LANG].w));
         if (t[LANG].s && t[LANG].s.length) {
@@ -405,10 +429,9 @@
     var shot = el('div', 's-shot');
     var box = el('div', 's-pinbox');
     var img = document.createElement('img');
-    img.src = g.img;
-    img.alt = g[LANG].n;
     img.decoding = 'async';
     img.loading = 'lazy';
+    img.alt = fmt(UI.altSet, g[LANG].n);
     box.appendChild(img);
     var pins = [], rows = [];
     g.items.forEach(function (it, i) {
@@ -423,6 +446,18 @@
     });
     shot.appendChild(box);
     wrap.appendChild(rise(shot, 0));
+    IMG.set(img, g.base, LANG, function (isEn) {
+      g.items.forEach(function (it, i) {
+        if (!pins[i]) return;
+        /* English shot: its own measured pin (guide-settings.js PINS_EN), else the Arabic one mirrored */
+        var p = !isEn ? it.pin : (it.pinEn || [100 - it.pin[0], it.pin[1], it.pin[2]]);
+        pins[i].style.left = p[0] + '%';
+        pins[i].style.top = p[1] + '%';
+        /* .s-pin-e steps 27px left, off an Arabic label's end; an English label ends on its
+           right, so its pin steps 3px right of it; a centred pin keeps the .s-pin -12px */
+        pins[i].style.marginLeft = !isEn ? '' : (p[2] ? '3px' : '-12px');
+      });
+    });
 
     var tx = el('div', 's-text');
     var head = el('div', 's-head');
@@ -527,6 +562,8 @@
   var prev = document.getElementById('s-prev');
   var next = document.getElementById('s-next');
   var foot = document.querySelector('.s-foot');
+  var langA = document.querySelector('.s-top a[hreflang]');
+  var langBase = langA ? langA.getAttribute('href').split('#')[0] : '';
 
   function go(i) {
     i = Math.max(0, Math.min(deck.length - 1, i));
@@ -544,6 +581,7 @@
     jump.value = s.id;
     if (jump.value !== s.id) jump.selectedIndex = -1;
     if (history.replaceState) history.replaceState(null, '', '#' + s.id);
+    if (langA) langA.setAttribute('href', langBase + '#' + s.id);
   }
 
   prev.addEventListener('click', function () { go(cur - 1); });
