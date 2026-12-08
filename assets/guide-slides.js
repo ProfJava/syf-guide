@@ -637,6 +637,34 @@
   });
   paintTheme();
 
-  var start = byId[location.hash.slice(1)];
+  /* v0.227.9 — «?» on ANY tool window lands on that tool's explanation. `#tool-<id>` may name
+     a tool with no slide of its own: one merged into another (SYF_GUIDE_FOLD: screenshot →
+     capbar's slide), an AI site link (claude → lnk-claude), a calculator page of «finance»,
+     an eager stub (formfillnow), a tab that left the shelf (stopwatch → timer). Those reach
+     their host slide; an id still unknown opens the contents, never the cover. */
+  var GUIDE_HOST = {
+    formfillnow: 'formfill', pdfword: 'pdfcompress', stopwatch: 'timer', alarm: 'alerts', reminders: 'alerts',
+    discount: 'finance', 'salary-ksa': 'finance', 'sales-commission': 'finance', 'profit-margin': 'finance',
+    'compound-return': 'finance', overtime: 'finance', percentage: 'finance', 'investment-roi': 'finance', loan: 'finance',
+    'vat-penalty-uae': 'finance', 'corporate-tax-uae': 'finance', 'eos-gratuity-uae': 'finance', 'eos-ksa': 'finance'
+  };
+  function slideFor(hash) {
+    if (byId[hash] != null) return byId[hash];
+    var m = /^tool-([a-z0-9_-]{1,40})$/.exec(hash);
+    if (!m) return null;
+    var id = m[1], fold = (window.SYF_GUIDE_FOLD || {})[id];
+    var tries = [fold && fold[0], 'lnk-' + id, GUIDE_HOST[id]];
+    for (var i = 0; i < tries.length; i++) if (tries[i] && byId['tool-' + tries[i]] != null) return byId['tool-' + tries[i]];
+    return byId.toc != null ? byId.toc : null;
+  }
+  var start = slideFor(location.hash.slice(1));
   go(typeof start === 'number' ? start : 0);
+  /* the worker re-points an OPEN guide tab with a new #tool-<id> (openGuidePageNow) — a
+     hash-only change does not reload the page, so follow it here */
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('hashchange', function () {
+      var i = slideFor(location.hash.slice(1));
+      if (typeof i === 'number') go(i);
+    });
+  }
 }());

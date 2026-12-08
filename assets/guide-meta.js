@@ -3,7 +3,7 @@
  * guide-slides.html (and the syf-guide site). `off` = hidden on a fresh install until you show it;
  * `beta` = flagged beta in its registry entry (the rail shows its beta chip). */
 window.SYF_GUIDE_META = {
- "leader": "Ctrl+Alt+K",
+ "leader": "Alt+K",
  "cats": {
   "islam": {
    "key": "i",
@@ -208,7 +208,7 @@ window.SYF_GUIDE_META = {
   "capbar": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"14\" width=\"20\" height=\"7\" rx=\"3.5\"/><circle cx=\"7\" cy=\"17.5\" r=\"1\"/><path d=\"M11 17.5h7\"/><path d=\"M8 3h8l1.5 2.5H20a1 1 0 0 1 1 1V10M3 10V6.5a1 1 0 0 1 1-1h2.5z\"/></svg>",
    "chord": "mc",
-   "hotkey": "Ctrl+Alt+R"
+   "hotkey": "Alt+R"
   },
   "screenrec": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"M16 10l5-3v10l-5-3z\"/></svg>",
@@ -286,6 +286,11 @@ window.SYF_GUIDE_META = {
   "password": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.85 12.15L19 4\"/><path d=\"M18 5l2 2\"/><path d=\"M15 8l2 2\"/></svg>",
    "chord": "sp"
+  },
+  "pwshow": {
+   "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"10\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 9.6-2\"/><path d=\"M8 15.5h.01M12 15.5h.01M16 15.5h.01\"/></svg>",
+   "chord": "sh",
+   "hotkey": "Alt+P"
   },
   "speed": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 8.5a16 16 0 0 1 20 0\"/><path d=\"M5 12a11 11 0 0 1 14 0\"/><path d=\"M8.5 15.5a6 6 0 0 1 7 0\"/><path d=\"M12 19h.01\"/></svg>",
@@ -476,26 +481,30 @@ window.SYF_GUIDE_META = {
   },
   "formfillnow": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h5\"/><path d=\"M13 20l1-3.5 4.5-4.5 2.5 2.5-4.5 4.5z\"/></svg>",
-   "hotkey": "Ctrl+Alt+F"
+   "hotkey": "Alt+F"
+  },
+  "mdclip": {
+   "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M6 15V9l2.5 3L11 9v6M16 9v6M13.5 12.5 16 15l2.5-2.5\"/></svg>",
+   "hotkey": "Alt+Y"
   },
   "ctxmenu": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><path d=\"M8 8h8M8 12h8M8 16h5\"/></svg>"
   },
   "waopen": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 01-8.5 8.5 8.4 8.4 0 01-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 01-.9-3.8A8.5 8.5 0 0112.5 3 8.5 8.5 0 0121 11.5z\"/></svg>",
-   "hotkey": "Ctrl+Alt+W"
+   "hotkey": "Alt+W"
   },
   "wablur": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 3l18 18\"/></svg>",
-   "hotkey": "Ctrl+Alt+B"
+   "hotkey": "Alt+B"
   },
   "msopen": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3a9 8.5 0 0 0-9 8.5c0 2.6 1.2 4.9 3.1 6.5V21l2.9-1.6a9.7 9.7 0 0 0 3 .5 9 8.5 0 0 0 9-8.4A9 8.5 0 0 0 12 3z\"/><path d=\"m7 14 3.2-3.4 2.6 2 4.2-3.6\"/></svg>",
-   "hotkey": "Ctrl+Alt+M"
+   "hotkey": "Alt+M"
   },
   "msblur": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 3l18 18\"/></svg>",
-   "hotkey": "Ctrl+Alt+N"
+   "hotkey": "Alt+N"
   },
   "igblur": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 3l18 18\"/></svg>"
@@ -578,15 +587,15 @@ window.SYF_GUIDE_META = {
   },
   "railtoggle": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 3l18 18\"/></svg>",
-   "hotkey": "Ctrl+Alt+H"
+   "hotkey": "Alt+H"
   },
   "closeall": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>",
-   "hotkey": "Ctrl+Alt+Q"
+   "hotkey": "Alt+Q"
   },
   "edgepeek": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M15 4v16M10 12h-4M8 10l-2 2 2 2\"/></svg>",
-   "hotkey": "Ctrl+Alt+E"
+   "hotkey": "Alt+E"
   }
  },
  "order": {
@@ -636,6 +645,7 @@ window.SYF_GUIDE_META = {
    "ocr",
    "whiteboard",
    "phones",
+   "mdclip",
    "pdfword",
    "calendar",
    "alerts",
@@ -669,6 +679,7 @@ window.SYF_GUIDE_META = {
    "igprivacy",
    "vault",
    "password",
+   "pwshow",
    "speed",
    "wablur",
    "msopen",
