@@ -1,0 +1,111 @@
+/* guide-site-videos.js — SITE ONLY (never shipped in the extension; copied by
+ * tools/guide-site-build.js to assets/guide-videos.js on the Arabic page).
+ * The short Arabic explainer videos (~/syf-tools-videos, WhatsApp 1080×1920, ≤30 s):
+ *   - a «▶ شاهد الفيديو» button on every tool slide a video covers, and on its category slide;
+ *   - a «🎬 الفيديوهات» link in the top bar to videos.html (the gallery).
+ * Slides are found by data-sid (the build adds it to the site copy of guide-slides.js).
+ * Everything is written with textContent — no innerHTML.
+ * @author Saad Fadaly <https://www.linkedin.com/in/saadfadaly/> */
+(function () {
+  'use strict';
+  /* key = videos/<key>.mp4 · tools = guide tool ids · cats = extra category slides */
+  var VIDEOS = [
+    { key: 'islam30', t: 'الأدوات الإسلامية', d: '21.7', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
+    { key: 'calc30', t: 'الحاسبات', d: '21.4', tools: ['calc', 'finance', 'money', 'tax', 'units', 'currency'] },
+    { key: 'notes30', t: 'الملاحظات والنصوص', d: '24.2', tools: ['notes', 'clipboard', 'textdiff', 'counter', 'translate', 'voice', 'sam-ai'] },
+    { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '22.2', tools: ['docedit', 'sheetview', 'slidesedit'] },
+    { key: 'office30', t: 'أدوات المستندات', d: '21.4', tools: ['mailwriter', 'mdview', 'ziptool', 'ocr', 'whiteboard', 'phones'] },
+    { key: 'pdf30', t: 'أدوات PDF', d: '25.5', tools: ['pdfcompress'] },
+    { key: 'time30', t: 'الوقت والتقويم', d: '18.6', tools: ['calendar', 'alerts', 'timer', 'datediff', 'worldclock'] },
+    { key: 'clock30', t: 'ساعة الشريط', d: '22.0', tools: [], cats: ['time'] },
+    { key: 'media30', t: 'الصور والفيديو', d: '24.3', tools: ['studio', 'capbar', 'screenrec', 'videoedit'] },
+    { key: 'qr30', t: 'QR وباركود', d: '21.8', tools: ['qr'] },
+    { key: 'browse30', t: 'أدوات التصفّح', d: '15.8', tools: ['wachat', 'formfill', 'siteviewer', 'sitecheck'] },
+    { key: 'hover30', t: 'أزرار النسخ عند التمرير', d: '26.1', tools: ['hoveract'] },
+    { key: 'shield30', t: 'الحماية والسرعة', d: '18.5', tools: ['adblock', 'speedup', 'cookiemgr', 'passwords', 'speed'] },
+    { key: 'privacy30', t: 'خصوصية المحادثات', d: '25.8', tools: ['chatprivacy'] },
+    { key: 'dev30', t: 'أدوات المطوّرين', d: '21.7', tools: ['devformat', 'codemin', 'devnet', 'devlogs', 'devfake', 'devregex', 'devencode', 'devcolor', 'devinspect'] }
+  ];
+  window.SYF_GUIDE_VIDEOS = VIDEOS; /* videos.html reads the same list */
+  if (document.documentElement.dataset.page === 'videos') return;
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.gv-row{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.gv-mid{justify-content:center}' +
+    '.gv-btn{font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;' +
+    'border:1px solid var(--acc,#457364);background:var(--card,#fff);color:var(--acc,#457364);cursor:pointer}' +
+    '.gv-btn:hover{background:var(--acc,#457364);color:#fff}' +
+    '.gv-dlg{border:0;padding:0;border-radius:16px;background:#000;max-width:min(420px,92vw);width:100%;overflow:hidden}' +
+    '.gv-dlg::backdrop{background:rgba(10,15,20,.7)}' +
+    '.gv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:#16202a;color:#fff;font-size:14px}' +
+    '.gv-bar button{font:inherit;font-size:13px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer}' +
+    '.gv-dlg video{display:block;width:100%;max-height:80vh;aspect-ratio:9/16;background:#000}';
+  document.head.appendChild(css);
+
+  var dlg = document.createElement('dialog'); dlg.className = 'gv-dlg'; dlg.setAttribute('aria-label', 'فيديو');
+  var bar = document.createElement('div'); bar.className = 'gv-bar';
+  var ttl = document.createElement('span');
+  var cls = document.createElement('button'); cls.type = 'button'; cls.textContent = 'إغلاق';
+  bar.appendChild(ttl); bar.appendChild(cls); dlg.appendChild(bar);
+  var vid = document.createElement('video'); vid.controls = true; vid.playsInline = true; vid.preload = 'none';
+  dlg.appendChild(vid);
+  function stop() { vid.pause(); if (dlg.open) dlg.close(); }
+  cls.addEventListener('click', stop);
+  dlg.addEventListener('close', function () { vid.pause(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) stop(); });
+  /* the deck turns slides with the arrow keys — keep them for the player while it is open */
+  dlg.addEventListener('keydown', function (e) { e.stopPropagation(); });
+  function play(v) {
+    ttl.textContent = v.t + ' · ' + v.d + ' ث';
+    vid.src = 'videos/' + v.key + '.mp4';
+    if (!dlg.parentNode) document.body.appendChild(dlg);
+    dlg.showModal();
+    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+  }
+  function btn(v, label) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'gv-btn';
+    b.textContent = '▶ ' + (label || 'شاهد الفيديو') + ' (' + v.d + ' ث)';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); play(v); });
+    return b;
+  }
+  /* right under `after` (the tool's description / the category's tool count), where it is seen first */
+  function row(after, list, named) {
+    if (!after || !list.length) return;
+    var r = document.createElement('div'); r.className = 'gv-row' + (named ? ' gv-mid' : '');
+    list.forEach(function (v) { r.appendChild(btn(v, named ? 'فيديو: ' + v.t : null)); });
+    after.parentNode.insertBefore(r, after.nextSibling);
+  }
+
+  function mount() {
+    var stage = document.getElementById('s-stage');
+    if (!stage || !stage.querySelector('[data-sid]')) return false;
+    var catOf = {};
+    (window.SYF_GUIDE || []).forEach(function (t) { catOf[t.id] = t.cat; });
+    var byTool = {}, byCat = {};
+    VIDEOS.forEach(function (v) {
+      v.tools.forEach(function (id) {
+        (byTool[id] = byTool[id] || []).push(v);
+        var c = catOf[id];
+        if (c && (byCat[c] = byCat[c] || []).indexOf(v) < 0) byCat[c].push(v);
+      });
+      (v.cats || []).forEach(function (c) { if ((byCat[c] = byCat[c] || []).indexOf(v) < 0) byCat[c].push(v); });
+    });
+    Object.keys(byTool).forEach(function (id) {
+      var s = stage.querySelector('[data-sid="tool-' + id + '"]');
+      row(s && s.querySelector('.s-text .s-what'), byTool[id], false);
+    });
+    Object.keys(byCat).forEach(function (c) {
+      var s = stage.querySelector('[data-sid="cat-' + c + '"]');
+      row(s && s.querySelector('.s-in .s-sub'), byCat[c], true);
+    });
+    var top = document.querySelector('.s-top');
+    if (top) {
+      var a = document.createElement('a'); a.href = 'videos.html'; a.textContent = '🎬 الفيديوهات';
+      var en = top.querySelector('a[hreflang="en"]');
+      top.insertBefore(a, en || null);
+    }
+    return true;
+  }
+  var tries = 0;
+  (function wait() { if (!mount() && ++tries < 60) setTimeout(wait, 100); }());
+}());

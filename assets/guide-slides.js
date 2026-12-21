@@ -147,6 +147,7 @@
     s.setAttribute('aria-label', label);
     stage.appendChild(s);
     byId[id] = deck.length;
+    s.dataset.sid = id;
     deck.push({ el: s, id: id, cat: cat });
     return s;
   }
