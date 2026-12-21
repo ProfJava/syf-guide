@@ -75,6 +75,18 @@
       ['أين تُفتح الروابط وأيّ حساب Google…', 'يفتح قسم الروابط في صفحة مفاتيح المساعد: أين يُفتح كل موقع، وبأيّ حساب Google.',
        'Where links open and which Google account…', 'Opens the links part of the assistant keys page: where each site opens, and with which Google account.']
     ]),
+    g('mine', '🗂', ['الأدوات ← تصنيفاتي', RAIL_AR + ' ← الأدوات ← تصنيفاتي'], ['Tools → My categories', RAIL_EN + ' → Tools → My categories'], [
+      ['تفعيل التصنيفات الخاصة', 'تصنيفات تنشئها بنفسك، تظهر في الشريط بعد المفضّلة. مطفأة افتراضيًا. تُحفظ على جهازك وتدخل ملف النسخ الاحتياطي.',
+       'Turn on custom categories', 'Categories you make yourself, shown on the bar after Favourites. Off by default. They are kept on your machine and go into the backup file.'],
+      ['+ تصنيف جديد · اسم التصنيف · الأيقونة · اللون', 'أنشئ تصنيفًا (حتى 12)، ثم اكتب اسمه واختر له أيقونة ولونًا. «حذف التصنيف» يحذفه، وبعده «تراجع».',
+       '+ New category · Category name · Icon · Colour', 'Create a category (up to 12), then type its name and pick an icon and a colour. “Delete category” removes it, with “Undo” after it.'],
+      ['رابط · كود أو نص · أداة من الإضافة', 'اختر نوع العنصر، واكتب «الاسم الظاهر» ثم «إضافة» (حتى 60 عنصرًا). الرابط يُفتح في تبويب جديد (Ctrl أو ⌘ مع النقر: في التبويب نفسه). الكود أو النص يُكتب في الحقل الذي فيه المؤشّر، وإلا يُنسخ. الأداة تفتح أداة من الإضافة وتبقى في قسمها أيضًا.',
+       'Link · Code or text · Extension tool', 'Pick the item type, type its “Display name”, then “Add” (up to 60 items). A link opens in a new tab (Ctrl or ⌘ + click: in this tab). Code or text is typed into the field the caret is in, otherwise copied. A tool opens an extension tool, which also stays in its own section.'],
+      ['ترتيب العناصر وتعديلها', '▲▼ ترتّب العنصر، والتعديل يملأ الخانات به فتغيّره ثم «حفظ التعديل» أو «إلغاء التعديل»، والحذف يأتي ومعه «تراجع».',
+       'Reorder and edit items', '▲▼ reorder an item; editing fills the boxes with it so you change it, then “Save changes” or “Cancel edit”; deleting comes with “Undo”.'],
+      ['على الشريط', 'لكل تصنيف زرّ بلونه وأيقونته يفتح عناصره، وفي آخرها «تعديل التصنيف». وزرّ «+» بعدها يفتح «تصنيف جديد» هنا مباشرة.',
+       'On the bar', 'Each category has a button in its colour and icon that opens its items, with “Edit category” at the end. The “+” button after them opens “New category” here directly.']
+    ]),
 
     g('win', '🪟', ['رأس نافذة الأداة', 'أعلى كل نافذة أداة تفتحها — على الشريط وفي وضع العمل'], ['The tool window\'s head', 'The top of every tool window you open — on the floating bar and in Work Mode'], [
       ['✕ إغلاق', 'يغلق النافذة. سحب الرأس ينقلها، والمقبض في زاويتها السفلى يغيّر حجمها.',
@@ -149,8 +161,14 @@
        'Time format', '12-hour (default) or 24-hour.'],
       ['صيغة التاريخ', 'يوم وشهر، أو هجري، أو اسم اليوم.',
        'Date format', 'Day and month, Hijri, or weekday.'],
-      ['نقرة على الساعة', 'تبدّل بين 12 و24 ساعة، والمرور فوقها يفتح بطاقة اليوم: الميلادي والهجري والصلاة القادمة والمناسبات والتذكيرات.',
-       'Click the clock', 'Toggles 12/24-hour; hovering opens today\'s card: Gregorian and Hijri dates, the next prayer, occasions and reminders.']
+      ['نقرة على الساعة', 'تبدّل بين 12 و24 ساعة، والمرور فوقها يفتح بطاقة اليوم: الميلادي والهجري والطقس والصلاة القادمة والمناسبات والتذكيرات.',
+       'Click the clock', 'Toggles 12/24-hour; hovering opens today\'s card: Gregorian and Hijri dates, the weather, the next prayer, occasions and reminders.'],
+      ['عرض الطقس بجوار اسم اليوم في بطاقة اليوم', 'أيقونة الطقس ودرجة الحرارة بجوار اسم اليوم في بطاقة اليوم، لمدينة مواقيت الصلاة. الضغط عليها يفتح لوحة الطقس: الحالة والمحسوسة والعظمى والصغرى والرطوبة والرياح واحتمال المطر، والساعات القادمة خلف زرّ «التفاصيل». مفعّل افتراضيًا.',
+       'Show the weather beside the weekday in the day card', 'A weather icon and the temperature beside the weekday in the day card, for your prayer-times city. Clicking it opens the weather panel: conditions, feels-like, high and low, humidity, wind and chance of rain, with the coming hours behind the “Details” button. On by default.'],
+      ['إظهار لوحة الطقس كاملة في البطاقة', 'تظهر لوحة الطقس دائمًا داخل بطاقة اليوم. بدونها تظهر اللوحة عند الضغط على الحرارة بجوار اليوم. مطفأ افتراضيًا.',
+       'Show the full weather panel in the card', 'The weather panel always shows inside the day card. Without it, the panel opens when you click the temperature beside the day. Off by default.'],
+      ['وحدة الحرارة', '°C (الافتراضي) أو °F. البيانات من Open-Meteo بإحداثيات المدينة فقط، وتُحفظ 30 دقيقة.',
+       'Temperature unit', '°C (default) or °F. The data comes from Open-Meteo with the city\'s coordinates only, and is kept for 30 minutes.']
     ]),
 
     g('keys', '⌨', ['لوحة المفاتيح', RAIL_AR + ' ← لوحة المفاتيح'], ['Keyboard', RAIL_EN + ' → Keyboard'], [
@@ -160,8 +178,8 @@
        'Built-in shortcuts for every tool', 'Alt+K, then the section letter, then the tool letter — every tool has a shortcut with no setup, and the shortcuts you recorded yourself come first; turning it off gives Alt+K back to the site. Below it, the box “Ctrl+K (⌘K) opens tool search on every site” is off by default, so sites keep Ctrl+K; if you turn it on, you can still stop Ctrl+K on one site so the site keeps it. The browser shortcut for search (below) always works.'],
       ['⌨ اعرض قائمة الاختصارات الافتراضية', 'يفتح لوحة الحروف على الشاشة لترى كل اختصار.',
        '⌨ Show the built-in shortcut list', 'Opens the letter sheet on screen so you can see every shortcut.'],
-      ['اختصارات جاهزة بحرف واحد', 'Alt+H يخفي الشريط ويُظهره · Alt+Q يغلق كل النوافذ · Alt+E يخفي الشريط عند الحافة · Alt+R شريط الالتقاط العائم · Alt+W يفتح واتساب ويب · Alt+B تمويه واتساب · Alt+M يفتح ماسنجر · Alt+N تمويه ماسنجر · Alt+F ملء الفورم بلمسة · Alt+P إظهار كلمات المرور وإخفاؤها · Alt+Y تحويل الصفحة إلى Markdown · ⌘K/Ctrl+K البحث في الأدوات (إن شغّلت خانته). لا تعمل وأنت تكتب داخل حقل، إلا B وN وF وP فتعمل فيه أيضًا. تظهر في القائمة بعلامة «افتراضي»، وتغيّرها أو تحذفها هنا. وخارج القائمة: Ctrl+Alt+J داخل أي حقل يحوّل لغة الكيبورد للنص (على Mac: Control+Option+J).',
-       'One-key shortcuts that ship', 'Alt+H hides and shows the bar · Alt+Q closes every window · Alt+E tucks the bar at the edge · Alt+R the floating capture bar · Alt+W opens WhatsApp Web · Alt+B the WhatsApp blur · Alt+M opens Messenger · Alt+N the Messenger blur · Alt+F fills the form in one press · Alt+P shows and hides passwords · Alt+Y converts the page to Markdown · ⌘K/Ctrl+K searches the tools (once you tick its box). They do nothing while you type in a field, except B, N, F and P, which work there too. They show in the list marked “default”; change or remove them here. Outside the list: Ctrl+Alt+J inside any field converts the keyboard language of the text (on a Mac: Control+Option+J).'],
+      ['اختصارات جاهزة بحرف واحد', 'Alt+H يخفي الشريط ويُظهره · Alt+Q يغلق كل النوافذ · Alt+E يخفي الشريط عند الحافة · Alt+R شريط الالتقاط العائم · Alt+W يفتح واتساب ويب · Alt+B تمويه واتساب · Alt+M يفتح ماسنجر · Alt+N تمويه ماسنجر · Alt+F ملء الفورم بلمسة · Alt+P إظهار كلمات المرور وإخفاؤها · Alt+Y تحويل الصفحة إلى Markdown · Alt+G تبديل غضّ البصر · ⌘K/Ctrl+K البحث في الأدوات (إن شغّلت خانته). لا تعمل وأنت تكتب داخل حقل، إلا B وN وF وP فتعمل فيه أيضًا. تظهر في القائمة بعلامة «افتراضي»، وتغيّرها أو تحذفها هنا. وخارج القائمة: Ctrl+Alt+J داخل أي حقل يحوّل لغة الكيبورد للنص (على Mac: Control+Option+J).',
+       'One-key shortcuts that ship', 'Alt+H hides and shows the bar · Alt+Q closes every window · Alt+E tucks the bar at the edge · Alt+R the floating capture bar · Alt+W opens WhatsApp Web · Alt+B the WhatsApp blur · Alt+M opens Messenger · Alt+N the Messenger blur · Alt+F fills the form in one press · Alt+P shows and hides passwords · Alt+Y converts the page to Markdown · Alt+G toggles gaze blur · ⌘K/Ctrl+K searches the tools (once you tick its box). They do nothing while you type in a field, except B, N, F and P, which work there too. They show in the list marked “default”; change or remove them here. Outside the list: Ctrl+Alt+J inside any field converts the keyboard language of the text (on a Mac: Control+Option+J).'],
       ['اختصارات المتصفّح', 'Alt+Shift+S يفعل ما تفعله أيقونة الإضافة · Alt+Shift+Y يُخفي الشريط ويُظهره · Alt+Shift+K يفتح البحث في الأدوات (وفي صفحة لا يظهر فيها الشريط يُفتح «وضع العمل») · Alt+Shift+L يحوّل لغة الكيبورد للنص في الحقل. تعمل في أي صفحة، حتى وأنت تكتب داخل حقل. على Mac اضغط Ctrl+Shift بدل Alt+Shift. ليست في هذه الشاشة: تغيّرها من صفحة إدارة الإضافات في Chrome أو Edge ← «اختصارات لوحة المفاتيح».',
        'Browser shortcuts', 'Alt+Shift+S does what the extension\'s icon does · Alt+Shift+Y hides and shows the bar · Alt+Shift+K opens the tool search (on a page where the bar cannot appear, Work Mode opens) · Alt+Shift+L converts the keyboard language of the text in the field. They work on any page, even while you type in a field. On a Mac press Ctrl+Shift instead of Alt+Shift. They are not on this screen: change them on the “Manage extensions” page of Chrome or Edge → “Keyboard shortcuts”.']
     ]),
@@ -239,11 +257,14 @@
     gen:     [[68.2, 43.2, 1], [45.9, 57.4, 1], [76.3, 75.4], [73.7, 94], [75, 14.5, 1], [66.5, 24, 1], [76.3, 35.9]],
     tools:   [[51, 30.6], null, [9.9, 30.6], null, null, [77.2, 16.4, 1], [55.6, 23.1], [11.9, 23.1]],
     links:   [[55.1, 33.5], [13.2, 57.6, 1], [32.7, 64.1]],
-    win:     [[6.1, 5.8], [44.5, 5.8], [30.5, 5.8], [37.5, 5.8], [13.2, 5.8], [20.2, 5.8], [51.6, 5.8]],
+    /* v1.0.41 — «تصنيفاتي» (set-mine.png, real extension, one example category); the bar's own buttons are not on it */
+    mine:    [[6.9, 18.8], [42.8, 27.1], [52.3, 90], [17.2, 61.5], null],
+    win:   [[6.1, 5.8], [44.5, 5.8], [30.5, 5.8], [37.5, 5.8], [13.2, 5.8], [20.2, 5.8], [51.6, 5.8]],
     bar:     [[49.9, 11.9, 1], [49.2, 21, 1], [54, 31.1, 1], [51.9, 38.6, 1], [46, 50.9, 1], [14.6, 95.9, 1], null, [42, 64.2, 1]],
     colors:  [[56.9, 16.5, 1], [45, 32, 1], [53, 39.4, 1], [47.7, 70.4, 1], [44.6, 82.2, 1], [34.5, 94.3, 1]],
     fonts:   [[51.5, 18, 1], [9.9, 58.5], [29.3, 86.9, 1], [52.1, 73.7, 1]],
-    clock:   [[35.9, 19.4, 1], [56, 34.3, 1], [52.5, 53.9, 1], [51.2, 73.6, 1], [50.8, 87.3, 1], [10.5, 23.6, 1]],
+    /* v1.0.41 — items 7-9 (weather) came after this picture: no pin until set-clock is re-shot */
+    clock:   [[35.9, 19.4, 1], [56, 34.3, 1], [52.5, 53.9, 1], [51.2, 73.6, 1], [50.8, 87.3, 1], [10.5, 23.6, 1], null, null, null],
     keys:    [[12.2, 21.1], [60.6, 69.4, 1], [44.2, 89.9], [36.1, 26.6, 1], null],
     options: [[80.9, 24.2, 1], [65.8, 20.6, 1], [35.7, 20.6, 1], null, [84.2, 47.4, 1], [70, 43.8, 1], [83.5, 74.4, 1]],
     device:  [[82.6, 4.7, 1], [61.3, 7, 1], [47, 7, 1], [81.3, 29.5, 1], [83.5, 39, 1], [81.2, 61.1, 1], [85.7, 79.3, 1]],
@@ -262,7 +283,9 @@
     bar:     [[50.3, 11.4, 1], [47.2, 20, 1], [46.3, 31.6, 1], [50.6, 38.9, 1], [61.9, 50.1, 1], [88.2, 95.5, 1], null, [62.4, 62.8, 1]],
     colors:  [[45.2, 16.7, 1], [57.7, 32.5, 1], [50.4, 40, 1], [54.3, 70.4, 1], [53.9, 82, 1], [61.5, 94, 1]],
     fonts:   [[51.9, 17.8, 1], [89.8, 58.6], [73.5, 86.8, 1], [47.2, 73.9, 1]],
-    clock:   [[70.3, 19.4, 1], [43.5, 37.5, 1], [52.1, 56.1, 1], [50.4, 74.7, 1], [50.1, 87.8, 1], [92.3, 25.2, 1]],
+    clock:   [[70.3, 19.4, 1], [43.5, 37.5, 1], [52.1, 56.1, 1], [50.4, 74.7, 1], [50.1, 87.8, 1], [92.3, 25.2, 1], null, null, null],
+    /* no English shot of «تصنيفاتي» yet: the page shows the Arabic picture, so the same (unmirrored) pins */
+    mine:    [[6.9, 18.8], [42.8, 27.1], [52.3, 90], [17.2, 61.5], null],
     keys:    [[85.9, 20.2], [42, 67.4, 1], [55.8, 90.4], [70.1, 25.5, 1], null],
     options: [[19, 24.2, 1], [33.8, 20.6, 1], [67.6, 20.6, 1], null, [17.2, 47.4, 1], [29.2, 43.8, 1], [15.5, 74.4, 1]],
     device:  [[20.4, 4.5, 1], [39.1, 6.8, 1], [54.6, 6.8, 1], [19.5, 28.7, 1], [18.7, 37.9, 1], [20.6, 59.3, 1], [15.4, 78.5, 1]],
