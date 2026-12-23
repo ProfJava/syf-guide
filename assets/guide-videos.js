@@ -1,13 +1,16 @@
-/* guide-site-videos.js — SITE ONLY (never shipped in the extension; copied by
- * tools/guide-site-build.js to assets/guide-videos.js on the Arabic page).
+/* guide-videos.js — the video buttons of the Arabic guide: the same file in the extension
+ * (guide-slides.html) and on the public guide (tools/guide-site-build.js → assets/).
+ * v1.0.49: in the extension the videos are NOT packaged (61 MB): a button opens the public
+ * guide's copy in a new tab, on the reader's click only — nothing is loaded from the network before it.
  * The short Arabic explainer videos (~/syf-tools-videos, WhatsApp 1080×1920, ≤30 s):
  *   - a «▶ شاهد الفيديو» button on every tool slide a video covers, and on its category slide;
  *   - a «🎬 الفيديوهات» link in the top bar to videos.html (the gallery).
- * Slides are found by data-sid (the build adds it to the site copy of guide-slides.js).
+ * Slides are found by data-sid (guide-slides.js).
  * Everything is written with textContent — no innerHTML.
  * @author Saad Fadaly <https://www.linkedin.com/in/saadfadaly/> */
 (function () {
   'use strict';
+  var EXT = /extension:$/.test(location.protocol), SITE = EXT ? 'https://profjava.github.io/syf-guide/' : '';
   /* key = videos/<key>.mp4 · tools = guide tool ids · cats = extra category slides */
   var VIDEOS = [
     { key: 'islam30', t: 'الأدوات الإسلامية', d: '21.7', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
@@ -56,11 +59,12 @@
   /* the deck turns slides with the arrow keys — keep them for the player while it is open */
   dlg.addEventListener('keydown', function (e) { e.stopPropagation(); });
   function play(v) {
+    if (EXT) { window.open(SITE + 'videos/' + v.key + '.mp4', '_blank', 'noopener'); return; }
     ttl.textContent = v.t + ' · ' + v.d + ' ث';
     vid.src = 'videos/' + v.key + '.mp4';
     if (!dlg.parentNode) document.body.appendChild(dlg);
     dlg.showModal();
-    var p = vid.play(); if (p && p.catch) p.catch(function () {});
+    var p = vid.play(); if (p && p.catch) p.catch(function () { /* autoplay refused: the player's own ▶ is there */ });
   }
   function btn(v, label) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'gv-btn';
@@ -100,7 +104,7 @@
     });
     var top = document.querySelector('.s-top');
     if (top) {
-      var a = document.createElement('a'); a.href = 'videos.html'; a.textContent = '🎬 الفيديوهات';
+      var a = document.createElement('a'); a.href = SITE + 'videos.html'; if (EXT) { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = '🎬 الفيديوهات';
       var en = top.querySelector('a[hreflang="en"]');
       top.insertBefore(a, en || null);
     }

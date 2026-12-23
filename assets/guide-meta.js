@@ -405,6 +405,10 @@ window.SYF_GUIDE_META = {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7V4h6M20 7V4h-6M4 17v3h6M20 17v3h-6\"/><path d=\"M8 12h8\"/></svg>",
    "chord": "ea"
   },
+  "ghbar": {
+   "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"8\" r=\"2.5\"/><path d=\"M6 8.5v7\"/><path d=\"M18 10.5c0 4-6 3-11 5.5\"/></svg>",
+   "chord": "eg"
+  },
   "sam-ai": {
    "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"3\"/><path d=\"M12 8V5\"/><circle cx=\"12\" cy=\"3.5\" r=\"1.3\"/><path d=\"M9 12.5v1.2M15 12.5v1.2\"/><path d=\"M9.5 16.2c1.6.9 3.4.9 5 0\"/></svg>",
    "chord": "as"
@@ -693,11 +697,11 @@ window.SYF_GUIDE_META = {
    "formfill",
    "watch",
    "sessions",
+   "hoveract",
    "appmode",
    "formfillnow",
    "ctxmenu",
    "display",
-   "hoveract",
    "railtoggle",
    "closeall",
    "edgepeek",
@@ -707,13 +711,13 @@ window.SYF_GUIDE_META = {
    "chatprivacy",
    "passwords",
    "speed",
+   "gazeblur",
    "wablur",
    "msopen",
    "msblur",
    "igblur",
    "tgopen",
    "tgblur",
-   "gazeblur",
    "gazeblurkey",
    "siteviewer",
    "waweb",
@@ -741,6 +745,7 @@ window.SYF_GUIDE_META = {
    "devinspect",
    "devviewport",
    "devencode",
+   "ghbar",
    "sam-ai",
    "lnk-claude",
    "lnk-gemini",

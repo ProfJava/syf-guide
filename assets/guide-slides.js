@@ -147,7 +147,7 @@
     s.setAttribute('aria-label', label);
     stage.appendChild(s);
     byId[id] = deck.length;
-    s.dataset.sid = id;
+    s.dataset.sid = id;              /* guide-videos.js finds a slide by it */
     deck.push({ el: s, id: id, cat: cat });
     return s;
   }
