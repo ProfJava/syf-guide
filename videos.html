@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فيديوهات SYF Tools — شرح الأدوات في أقل من 30 ثانية</title>
-<meta name="description" content="فيديوهات قصيرة تشرح أدوات SYF Tools: الأدوات الإسلامية، الحاسبات، المستندات، PDF، الصور والفيديو، الحماية، أدوات المطوّرين وغيرها.">
-<meta name="generator" content="SYF Tools v1.0.50">
+<title>فيديوهات SYF Tools — شرح الأدوات بالصوت والصورة</title>
+<meta name="description" content="جولة كاملة بالصوت، وفيديو مفصّل لكل تصنيف، وفيديوهات قصيرة تشرح أدوات SYF Tools: الأدوات الإسلامية، الحاسبات، المستندات، PDF، الصور والفيديو، الحماية، أدوات المطوّرين وغيرها.">
+<meta name="generator" content="SYF Tools v1.0.53">
 <meta name="theme-color" content="#457364">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
@@ -23,16 +23,59 @@ p.sub{color:var(--mut);margin:0 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .v{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .v video{display:block;width:100%;aspect-ratio:9/16;background:#e9eeec}
+.gw{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.v.w video{aspect-ratio:16/9}
+h2{font-family:'SYF Head','SYF Body',sans-serif;font-size:1.2rem;margin:34px 0 10px}
+h2 small{color:var(--mut);font-weight:400;font-size:.85rem}
+.full h2{margin-top:0}
+.full video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:#e9eeec}
+.size{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;color:var(--mut);font-size:14px}
+.size button{font:inherit;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.size button[aria-pressed=true]{border-color:var(--brand);background:var(--brand);color:#fff}
+.size button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+a.dl{color:var(--brand)}
+.full .dl{display:inline-block;margin-top:8px;font-size:14px}
+body.tall .full video{aspect-ratio:9/16;width:min(100%,46vh);margin:0 auto}
+body.tall .v.w video{aspect-ratio:9/16}
+body.tall .gw{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.marks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.marks button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.marks button:hover,.marks button[aria-current]{border-color:var(--brand);background:var(--brand);color:#fff}
+.marks span{opacity:.7;font-size:12px}
+.marks button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .v figcaption{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;font-size:14px}
 .v figcaption span{color:var(--mut)}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px}
-footer a{color:var(--brand)}
+footer a,.sub a{color:var(--brand)}
 </style>
 </head>
 <body>
 <header><h1>🎬 فيديوهات SYF Tools</h1><a href="index.html">← دليل الاستخدام</a></header>
 <main>
-<p class="sub">كل فيديو يشرح مجموعة أدوات في أقل من 30 ثانية · مقاس الجوال 9:16.</p>
+<div class="size" role="group" aria-label="مقاس الفيديوهات المفصّلة"><span>المقاس:</span><button type="button" data-size="w">الكمبيوتر 16:9</button><button type="button" data-size="v">الجوال 9:16</button></div>
+<section class="full">
+<h2>SYF Tools كاملة في فيديو واحد <small>7:40</small></h2>
+<video id="full" controls playsinline preload="metadata" data-key="tour-all" data-t="16"></video>
+<a class="dl" data-key="tour-all" href="videos/tour-all.mp4" download>تنزيل</a>
+<div class="marks" role="group" aria-label="فصول الفيديو"><button type="button" data-at="0">المقدّمة <span>0:00</span></button><button type="button" data-at="21.6">الشريط والإعدادات <span>0:21</span></button><button type="button" data-at="63.5">الأدوات الإسلامية <span>1:03</span></button><button type="button" data-at="124.6">الحاسبات <span>2:04</span></button><button type="button" data-at="168.1">الملاحظات والنصوص <span>2:48</span></button><button type="button" data-at="206.9">المستندات <span>3:26</span></button><button type="button" data-at="249.8">الوقت والمواعيد <span>4:09</span></button><button type="button" data-at="277.3">الصور والفيديو <span>4:37</span></button><button type="button" data-at="313.8">أدوات التصفّح والروابط <span>5:13</span></button><button type="button" data-at="352.5">الحماية والسرعة <span>5:52</span></button><button type="button" data-at="388.4">للمطوّرين <span>6:28</span></button><button type="button" data-at="421.9">الذكاء الاصطناعي <span>7:01</span></button><button type="button" data-at="443.5">الختام <span>7:23</span></button></div>
+</section>
+<h2>شرح مفصّل لكل تصنيف</h2>
+<p class="sub">فيديو بالصوت لكل تصنيف، بمقاسين: للكمبيوتر وللجوال. الصوت من <a href="https://elevenlabs.io" target="_blank" rel="noopener">elevenlabs.io</a>.</p>
+<div class="grid gw">
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-rail" data-t="1.6"></video><figcaption><b>الشريط والإعدادات</b><span>0:56 · <a class="dl" data-key="tour-rail" href="videos/tour-rail.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-islam" data-t="1.6"></video><figcaption><b>الأدوات الإسلامية</b><span>1:16 · <a class="dl" data-key="tour-islam" href="videos/tour-islam.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-calc" data-t="1.6"></video><figcaption><b>الحاسبات</b><span>0:59 · <a class="dl" data-key="tour-calc" href="videos/tour-calc.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-note" data-t="1.6"></video><figcaption><b>الملاحظات والنصوص</b><span>0:47 · <a class="dl" data-key="tour-note" href="videos/tour-note.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-docs" data-t="1.6"></video><figcaption><b>المستندات</b><span>1:04 · <a class="dl" data-key="tour-docs" href="videos/tour-docs.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-time" data-t="1.6"></video><figcaption><b>الوقت والمواعيد</b><span>0:43 · <a class="dl" data-key="tour-time" href="videos/tour-time.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-media" data-t="1.6"></video><figcaption><b>الصور والفيديو</b><span>0:45 · <a class="dl" data-key="tour-media" href="videos/tour-media.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-util" data-t="1.6"></video><figcaption><b>أدوات التصفّح والروابط</b><span>0:55 · <a class="dl" data-key="tour-util" href="videos/tour-util.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-shield" data-t="1.6"></video><figcaption><b>الحماية والسرعة</b><span>0:45 · <a class="dl" data-key="tour-shield" href="videos/tour-shield.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-dev" data-t="1.6"></video><figcaption><b>للمطوّرين</b><span>0:48 · <a class="dl" data-key="tour-dev" href="videos/tour-dev.mp4" download>تنزيل</a></span></figcaption></figure>
+  <figure class="v w"><video controls playsinline preload="metadata" data-key="tour-ai" data-t="1.6"></video><figcaption><b>الذكاء الاصطناعي</b><span>0:30 · <a class="dl" data-key="tour-ai" href="videos/tour-ai.mp4" download>تنزيل</a></span></figcaption></figure>
+</div>
+<h2>فيديوهات قصيرة</h2>
+<p class="sub">كل فيديو يشرح مجموعة أدوات في أقل من 30 ثانية، بلا صوت · مقاس الجوال 9:16.</p>
 <div class="grid">
   <figure class="v"><video controls playsinline preload="metadata" src="videos/islam30.mp4#t=1.5"></video><figcaption><b>الأدوات الإسلامية</b><span>21.7 ثانية</span></figcaption></figure>
   <figure class="v"><video controls playsinline preload="metadata" src="videos/calc30.mp4#t=1.5"></video><figcaption><b>الحاسبات</b><span>21.4 ثانية</span></figcaption></figure>
@@ -61,6 +104,33 @@ footer a{color:var(--brand)}
   <figure class="v"><video controls playsinline preload="metadata" src="videos/gaze30.mp4#t=1.5"></video><figcaption><b>غضّ البصر</b><span>13.0 ثانية</span></figcaption></figure>
 </div>
 </main>
-<footer>طوّره <a href="https://www.linkedin.com/in/saadfadaly/" target="_blank" rel="noopener">سعد فضالي</a> · v1.0.50</footer>
+<footer>طوّره <a href="https://www.linkedin.com/in/saadfadaly/" target="_blank" rel="noopener">سعد فضالي</a> · v1.0.53</footer>
+<script>
+/* chapter buttons seek the combined video; the running chapter is marked; one video plays at a time */
+(function () {
+  var all = document.querySelectorAll('video'), full = document.getElementById('full'), b = document.querySelectorAll('.marks button');
+  all.forEach(function (v) { v.addEventListener('play', function () { all.forEach(function (o) { if (o !== v) o.pause(); }); }); });
+  /* 16:9 or 9:16: by the screen at first, then as the reader picks; the place in the video is kept */
+  var sz = document.querySelectorAll('.size button');
+  function size(m) {
+    document.body.classList.toggle('tall', m === 'v');
+    sz.forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.size === m)); });
+    document.querySelectorAll('[data-key]').forEach(function (e) {
+      var f = 'videos/' + e.dataset.key + (m === 'v' ? '-v' : '') + '.mp4';
+      if (e.tagName === 'A') { e.href = f; return; }
+      var at = e.currentTime || e.dataset.t; e.pause(); e.src = f + '#t=' + at;
+    });
+  }
+  sz.forEach(function (x) { x.addEventListener('click', function () { size(x.dataset.size); }); });
+  size(window.matchMedia('(max-width:700px)').matches ? 'v' : 'w');
+  if (!full) return;
+  b.forEach(function (x) { x.addEventListener('click', function () { full.currentTime = +x.dataset.at; full.play(); full.scrollIntoView({ block: 'nearest' }); }); });
+  full.addEventListener('timeupdate', function () {
+    if (full.paused) return;
+    var on = null; b.forEach(function (x) { if (+x.dataset.at <= full.currentTime + 0.3) on = x; });
+    b.forEach(function (x) { if (x === on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+  });
+}());
+</script>
 </body>
 </html>
