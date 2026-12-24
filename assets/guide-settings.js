@@ -131,6 +131,8 @@
        'Custom colour', 'Pick any colour from the picker — the interface recolours as you drag and saves when you let go — or type its code in the field beside it, e.g. #e11d48 (with or without #). A wrong code is marked red and not saved.'],
       ['نمط الأزرار', 'خمسة عشر نمطًا: صلب، زجاجي، ثلجي، زجاج سائل، محدّد، داكن، واضح، نيون، متدرّج، هادئ، ناعم بارز، مجسّم، دائري، بسيط، ذهبي — شكل رسم أزرار الشريط. «ثلجي» أو «واضح» أوضح على المواقع المزدحمة.',
        'Button style', 'Fifteen styles: solid, glass, frosted, liquid glass, outlined, dark, clear, neon, gradient, tonal, soft 3D, 3D key, round, minimal, gold — how the bar\'s buttons are drawn. “Frosted” or “clear” read better on busy sites.'],
+      ['الهوية الإسلامية', 'شكل نوافذ الأدوات الإسلامية وحدها: «الحالي» (الافتراضي)، أو «أندلسية»، أو «عثمانية (إزنيق)»، أو «مملوكية»، أو «حجازية» — ألوان وزخارف وخطّ عناوين لكل هوية. لا يتغيّر شكل بقية الأدوات.',
+       'Islamic identity', 'The look of the Islamic tools\' windows only: “Current” (default), “Andalusian”, “Ottoman (Iznik)”, “Mamluk” or “Hijazi” — each with its colours, ornament and heading font. The other tools keep their look.'],
       ['شكل أزرار النافذة', '«مع فاصل» (الافتراضي: أزرار النافذة ثم خطّ ثم أزرار الأداة)، أو «بدون فاصل»، أو «إشارات ماك» (دوائر حمراء وصفراء وخضراء).',
        'Window buttons', '“With divider” (default: the window buttons, a hairline, then the tool buttons), “No divider”, or “Mac lights” (red, yellow and green dots).'],
       ['شكل القائمة الجانبية', 'شكل قائمة نافذة الإعدادات نفسها: «أيقونات + عمود» (الافتراضي)، أو «قائمة بعناوين»، أو «لوحة ملوّنة». يتغيّر فورًا.',
@@ -261,7 +263,7 @@
     mine:    [[6.9, 18.8], [42.8, 27.1], [52.3, 90], [17.2, 61.5], null],
     win:   [[6.1, 5.8], [44.5, 5.8], [30.5, 5.8], [37.5, 5.8], [13.2, 5.8], [20.2, 5.8], [51.6, 5.8]],
     bar:     [[49.9, 11.9, 1], [49.2, 21, 1], [54, 31.1, 1], [51.9, 38.6, 1], [46, 50.9, 1], [14.6, 95.9, 1], null, [42, 64.2, 1]],
-    colors:  [[56.9, 16.5, 1], [45, 32, 1], [53, 39.4, 1], [47.7, 70.4, 1], [44.6, 82.2, 1], [34.5, 94.3, 1]],
+    colors:  [[56.9, 12.5, 1], [45, 24.2, 1], [53, 29.8, 1], [48.7, 53.2, 1], [47.7, 70.5, 1], [44.6, 79.4, 1], [34.5, 88.6, 1]],
     fonts:   [[51.5, 18, 1], [9.9, 58.5], [29.3, 86.9, 1], [52.1, 73.7, 1]],
     /* v1.0.41 — items 7-9 (weather) came after this picture: no pin until set-clock is re-shot */
     clock:   [[35.9, 19.4, 1], [56, 34.3, 1], [52.5, 53.9, 1], [51.2, 73.6, 1], [50.8, 87.3, 1], [10.5, 23.6, 1], null, null, null],
@@ -281,7 +283,7 @@
     links:   [[45.2, 32.5], [96.2, 56.3, 1], [67.3, 62.6]],
     win:     [[93.9, 5.9], [55.5, 5.9], [69.5, 5.9], [62.5, 5.9], [86.8, 5.9], [79.8, 5.9], [48.4, 5.9]],
     bar:     [[50.3, 11.4, 1], [47.2, 20, 1], [46.3, 31.6, 1], [50.6, 38.9, 1], [61.9, 50.1, 1], [88.2, 95.5, 1], null, [62.4, 62.8, 1]],
-    colors:  [[45.2, 16.7, 1], [57.7, 32.5, 1], [50.4, 40, 1], [54.3, 70.4, 1], [53.9, 82, 1], [61.5, 94, 1]],
+    colors:  [[45.2, 12.2, 1], [57.7, 23.7, 1], [50.4, 29.2, 1], [53.4, 51.4, 1], [54.3, 68, 1], [53.9, 76.5, 1], [61.5, 85.3, 1]],
     fonts:   [[51.9, 17.8, 1], [89.8, 58.6], [73.5, 86.8, 1], [47.2, 73.9, 1]],
     clock:   [[70.3, 19.4, 1], [43.5, 37.5, 1], [52.1, 56.1, 1], [50.4, 74.7, 1], [50.1, 87.8, 1], [92.3, 25.2, 1], null, null, null],
     /* no English shot of «تصنيفاتي» yet: the page shows the Arabic picture, so the same (unmirrored) pins */

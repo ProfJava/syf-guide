@@ -16,18 +16,28 @@
     { key: 'islam30', t: 'الأدوات الإسلامية', d: '21.7', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
     { key: 'calc30', t: 'الحاسبات', d: '21.4', tools: ['calc', 'finance', 'money', 'tax', 'units', 'currency'] },
     { key: 'notes30', t: 'الملاحظات والنصوص', d: '24.2', tools: ['notes', 'clipboard', 'textdiff', 'counter', 'translate', 'voice', 'sam-ai'] },
-    { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '22.2', tools: ['docedit', 'sheetview', 'slidesedit'] },
+    { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '21.3', tools: ['docedit', 'sheetview', 'slidesedit'] },
     { key: 'office30', t: 'أدوات المستندات', d: '21.4', tools: ['mailwriter', 'mdview', 'ziptool', 'ocr', 'whiteboard', 'phones'] },
     { key: 'pdf30', t: 'أدوات PDF', d: '25.5', tools: ['pdfcompress'] },
     { key: 'time30', t: 'الوقت والتقويم', d: '18.6', tools: ['calendar', 'alerts', 'timer', 'datediff', 'worldclock'] },
     { key: 'clock30', t: 'ساعة الشريط', d: '22.0', tools: [], cats: ['time'] },
-    { key: 'media30', t: 'الصور والفيديو', d: '24.3', tools: ['studio', 'capbar', 'screenrec', 'videoedit'] },
+    { key: 'media30', t: 'الصور والفيديو', d: '24.8', tools: ['studio', 'capbar', 'screenrec', 'videoedit'] },
     { key: 'qr30', t: 'QR وباركود', d: '21.8', tools: ['qr'] },
     { key: 'browse30', t: 'أدوات التصفّح', d: '15.8', tools: ['wachat', 'formfill', 'siteviewer', 'sitecheck'] },
     { key: 'hover30', t: 'أزرار النسخ عند التمرير', d: '26.1', tools: ['hoveract'] },
     { key: 'shield30', t: 'الحماية والسرعة', d: '18.5', tools: ['adblock', 'speedup', 'cookiemgr', 'passwords', 'speed'] },
-    { key: 'privacy30', t: 'خصوصية المحادثات', d: '25.8', tools: ['chatprivacy'] },
-    { key: 'dev30', t: 'أدوات المطوّرين', d: '21.7', tools: ['devformat', 'codemin', 'devnet', 'devlogs', 'devfake', 'devregex', 'devencode', 'devcolor', 'devinspect'] }
+    { key: 'privacy30', t: 'خصوصية المحادثات', d: '25.8', tools: ['chatprivacy', 'wablur', 'msopen', 'msblur', 'igblur', 'tgopen', 'tgblur'] },
+    { key: 'dev30', t: 'أدوات المطوّرين', d: '21.7', tools: ['devformat', 'codemin', 'devnet', 'devlogs', 'devfake', 'devregex', 'devencode', 'devcolor', 'devinspect'] },
+    { key: 'github30', t: 'شريط GitHub', d: '19.2', tools: ['ghbar'] },
+    { key: 'identity30', t: 'الهوية الإسلامية', d: '16.1', tools: ['prayer', 'athkar'] },
+    { key: 'salawat30', t: 'الصلاة على النبي ﷺ', d: '16.2', tools: ['salawat'] },
+    { key: 'write30', t: 'اكتب أسرع: المفكّرة واللاصقة', d: '15.9', tools: ['notepad', 'sticky', 'kbswap'] },
+    { key: 'read30', t: 'الصفحة كما تريدها', d: '21.4', tools: ['display', 'watch', 'sessions', 'ctxmenu', 'devviewport'] },
+    { key: 'rail30', t: 'الشريط بين يديك', d: '20.1', tools: ['appmode', 'railtoggle', 'closeall', 'edgepeek'] },
+    { key: 'youtube30', t: 'يوتيوب+ والحالات', d: '18.9', tools: ['ytplus', 'status'] },
+    { key: 'links30', t: 'مواقعك بنقرة', d: '13.0', tools: ['lnk-custom', 'waweb', 'lnk-gmail', 'lnk-outlook', 'lnk-teams', 'lnk-facebook', 'lnk-youtube', 'lnk-drive', 'lnk-calendar', 'lnk-telegram', 'lnk-linkedin', 'lnk-x', 'lnk-google'] },
+    { key: 'ai30', t: 'الذكاء الاصطناعي', d: '12.8', tools: ['lnk-claude', 'lnk-gemini', 'lnk-chatgpt', 'lnk-higgsfield', 'lnk-kimi', 'lnk-deepseek', 'lnk-perplexity', 'lnk-copilot', 'lnk-grok', 'lnk-qwen', 'lnk-mistral', 'lnk-notebooklm', 'mdclip'] },
+    { key: 'gaze30', t: 'غضّ البصر', d: '13.0', tools: ['gazeblur'] }
   ];
   window.SYF_GUIDE_VIDEOS = VIDEOS; /* videos.html reads the same list */
   if (document.documentElement.dataset.page === 'videos') return;
