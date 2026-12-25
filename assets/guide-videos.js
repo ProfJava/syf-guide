@@ -5,7 +5,7 @@
  * v1.0.52: TOURS, the narrated 16:9 videos for the computer: one that shows everything and a
  * detailed one per category — on the cover, on the category slides and first in videos.html.
  * Each has a 9:16 copy for the phone, videos/<key>-v.mp4: a narrow screen plays that one.
- * The short Arabic explainer videos (~/syf-tools-videos, WhatsApp 1080×1920, ≤30 s):
+ * The short Arabic explainer videos (~/syf-tools-videos, 1080×1920, about 20 s, narrated since v1.0.54):
  *   - a «▶ شاهد الفيديو» button on every tool slide a video covers, and on its category slide;
  *   - a «🎬 الفيديوهات» link in the top bar to videos.html (the gallery).
  * Slides are found by data-sid (guide-slides.js).
@@ -16,31 +16,31 @@
   var EXT = /extension:$/.test(location.protocol), SITE = EXT ? 'https://profjava.github.io/syf-guide/' : '';
   /* key = videos/<key>.mp4 · tools = guide tool ids · cats = extra category slides */
   var VIDEOS = [
-    { key: 'islam30', t: 'الأدوات الإسلامية', d: '21.7', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
-    { key: 'calc30', t: 'الحاسبات', d: '21.4', tools: ['calc', 'finance', 'money', 'tax', 'units', 'currency'] },
-    { key: 'notes30', t: 'الملاحظات والنصوص', d: '24.2', tools: ['notes', 'clipboard', 'textdiff', 'counter', 'translate', 'voice', 'sam-ai'] },
-    { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '21.3', tools: ['docedit', 'sheetview', 'slidesedit'] },
-    { key: 'office30', t: 'أدوات المستندات', d: '21.4', tools: ['mailwriter', 'mdview', 'ziptool', 'ocr', 'whiteboard', 'phones'] },
-    { key: 'pdf30', t: 'أدوات PDF', d: '25.5', tools: ['pdfcompress'] },
-    { key: 'time30', t: 'الوقت والتقويم', d: '18.6', tools: ['calendar', 'alerts', 'timer', 'datediff', 'worldclock'] },
-    { key: 'clock30', t: 'ساعة الشريط', d: '22.0', tools: [], cats: ['time'] },
-    { key: 'media30', t: 'الصور والفيديو', d: '24.8', tools: ['studio', 'capbar', 'screenrec', 'videoedit'] },
-    { key: 'qr30', t: 'QR وباركود', d: '21.8', tools: ['qr'] },
-    { key: 'browse30', t: 'أدوات التصفّح', d: '15.8', tools: ['wachat', 'formfill', 'siteviewer', 'sitecheck'] },
-    { key: 'hover30', t: 'أزرار النسخ عند التمرير', d: '26.1', tools: ['hoveract'] },
+    { key: 'islam30', t: 'الأدوات الإسلامية', d: '20.9', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
+    { key: 'calc30', t: 'الحاسبات', d: '19.8', tools: ['calc', 'finance', 'money', 'tax', 'units', 'currency'] },
+    { key: 'notes30', t: 'الملاحظات والنصوص', d: '20.1', tools: ['notes', 'clipboard', 'textdiff', 'counter', 'translate', 'voice', 'sam-ai'] },
+    { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '21.1', tools: ['docedit', 'sheetview', 'slidesedit'] },
+    { key: 'office30', t: 'أدوات المستندات', d: '19.6', tools: ['mailwriter', 'mdview', 'ziptool', 'ocr', 'whiteboard', 'phones'] },
+    { key: 'pdf30', t: 'أدوات PDF', d: '21.0', tools: ['pdfcompress'] },
+    { key: 'time30', t: 'الوقت والتقويم', d: '19.4', tools: ['calendar', 'alerts', 'timer', 'datediff', 'worldclock'] },
+    { key: 'clock30', t: 'ساعة الشريط', d: '18.2', tools: [], cats: ['time'] },
+    { key: 'media30', t: 'الصور والفيديو', d: '19.4', tools: ['studio', 'capbar', 'screenrec', 'videoedit'] },
+    { key: 'qr30', t: 'QR وباركود', d: '20.9', tools: ['qr'] },
+    { key: 'browse30', t: 'أدوات التصفّح', d: '18.0', tools: ['wachat', 'formfill', 'siteviewer', 'sitecheck'] },
+    { key: 'hover30', t: 'أزرار النسخ عند التمرير', d: '20.2', tools: ['hoveract'] },
     { key: 'shield30', t: 'الحماية والسرعة', d: '18.5', tools: ['adblock', 'speedup', 'cookiemgr', 'passwords', 'speed'] },
-    { key: 'privacy30', t: 'خصوصية المحادثات', d: '25.8', tools: ['chatprivacy', 'wablur', 'msopen', 'msblur', 'igblur', 'tgopen', 'tgblur'] },
-    { key: 'dev30', t: 'أدوات المطوّرين', d: '21.7', tools: ['devformat', 'codemin', 'devnet', 'devlogs', 'devfake', 'devregex', 'devencode', 'devcolor', 'devinspect'] },
-    { key: 'github30', t: 'شريط GitHub', d: '19.2', tools: ['ghbar'] },
-    { key: 'identity30', t: 'الهوية الإسلامية', d: '16.1', tools: ['prayer', 'athkar'] },
-    { key: 'salawat30', t: 'الصلاة على النبي ﷺ', d: '16.2', tools: ['salawat'] },
-    { key: 'write30', t: 'اكتب أسرع: المفكّرة واللاصقة', d: '15.9', tools: ['notepad', 'sticky', 'kbswap'] },
-    { key: 'read30', t: 'الصفحة كما تريدها', d: '21.4', tools: ['display', 'watch', 'sessions', 'ctxmenu', 'devviewport'] },
-    { key: 'rail30', t: 'الشريط بين يديك', d: '20.1', tools: ['appmode', 'railtoggle', 'closeall', 'edgepeek'] },
-    { key: 'youtube30', t: 'يوتيوب+ والحالات', d: '18.9', tools: ['ytplus', 'status'] },
-    { key: 'links30', t: 'مواقعك بنقرة', d: '13.0', tools: ['lnk-custom', 'waweb', 'lnk-gmail', 'lnk-outlook', 'lnk-teams', 'lnk-facebook', 'lnk-youtube', 'lnk-drive', 'lnk-calendar', 'lnk-telegram', 'lnk-linkedin', 'lnk-x', 'lnk-google'] },
-    { key: 'ai30', t: 'الذكاء الاصطناعي', d: '12.8', tools: ['lnk-claude', 'lnk-gemini', 'lnk-chatgpt', 'lnk-higgsfield', 'lnk-kimi', 'lnk-deepseek', 'lnk-perplexity', 'lnk-copilot', 'lnk-grok', 'lnk-qwen', 'lnk-mistral', 'lnk-notebooklm', 'mdclip'] },
-    { key: 'gaze30', t: 'غضّ البصر', d: '13.0', tools: ['gazeblur'] }
+    { key: 'privacy30', t: 'خصوصية المحادثات', d: '21.2', tools: ['chatprivacy', 'wablur', 'msopen', 'msblur', 'igblur', 'tgopen', 'tgblur'] },
+    { key: 'dev30', t: 'أدوات المطوّرين', d: '21.8', tools: ['devformat', 'codemin', 'devnet', 'devlogs', 'devfake', 'devregex', 'devencode', 'devcolor', 'devinspect'] },
+    { key: 'github30', t: 'شريط GitHub', d: '18.8', tools: ['ghbar'] },
+    { key: 'identity30', t: 'الهوية الإسلامية', d: '19.7', tools: ['prayer', 'athkar'] },
+    { key: 'salawat30', t: 'الصلاة على النبي ﷺ', d: '19.1', tools: ['salawat'] },
+    { key: 'write30', t: 'اكتب أسرع: المفكّرة واللاصقة', d: '20.4', tools: ['notepad', 'sticky', 'kbswap'] },
+    { key: 'read30', t: 'الصفحة كما تريدها', d: '17.6', tools: ['display', 'watch', 'sessions', 'ctxmenu', 'devviewport'] },
+    { key: 'rail30', t: 'الشريط بين يديك', d: '18.2', tools: ['appmode', 'railtoggle', 'closeall', 'edgepeek'] },
+    { key: 'youtube30', t: 'يوتيوب+ والحالات', d: '18.6', tools: ['ytplus', 'status'] },
+    { key: 'links30', t: 'مواقعك بنقرة', d: '18.1', tools: ['lnk-custom', 'waweb', 'lnk-gmail', 'lnk-outlook', 'lnk-teams', 'lnk-facebook', 'lnk-youtube', 'lnk-drive', 'lnk-calendar', 'lnk-telegram', 'lnk-linkedin', 'lnk-x', 'lnk-google'] },
+    { key: 'ai30', t: 'الذكاء الاصطناعي', d: '19.8', tools: ['lnk-claude', 'lnk-gemini', 'lnk-chatgpt', 'lnk-higgsfield', 'lnk-kimi', 'lnk-deepseek', 'lnk-perplexity', 'lnk-copilot', 'lnk-grok', 'lnk-qwen', 'lnk-mistral', 'lnk-notebooklm', 'mdclip'] },
+    { key: 'gaze30', t: 'غضّ البصر', d: '18.3', tools: ['gazeblur'] }
   ];
   /* narrated, 1920×1080 (and 1080×1920 as <key>-v) · m = length · at = the slides that carry its button ·
    * marks = [second, chapter] of the combined video. Lengths and marks are printed by
@@ -106,7 +106,7 @@
   }
   function btn(v, label) {
     var b = document.createElement('button'); b.type = 'button'; b.className = 'gv-btn' + (v.m ? ' gv-voice' : '');
-    b.textContent = '▶ ' + (label || 'شاهد الفيديو') + ' (' + len(v) + ')';
+    b.textContent = '▶ ' + (label || 'شاهد الفيديو بالصوت') + ' (' + len(v) + ')';
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); play(v); });
     return b;
   }
