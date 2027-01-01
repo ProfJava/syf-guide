@@ -42,6 +42,7 @@
     setHow: 'أين تجد الإعدادات؟', where: 'المكان:', pinHint: 'كل رقم على الصورة يقابل شرحه هنا',
     slide: 'شريحة', light: 'الوضع الفاتح', dark: 'الوضع الداكن',
     toc: 'الفهرس', tocSub: 'كل الفئات والأدوات في مكان واحد — انقر أيّ سطر لتذهب إلى شريحته، والرقم بجانبه هو رقم الشريحة.',
+    news: 'الجديد', newsSub: 'الأدوات الجديدة وما تغيّر في غيرها. اضغط أيّ بطاقة لتفتح شرحها كاملاً.',
     mainView: 'الواجهة', views: 'شاشات الأداة', beta: 'تجريبي',
     altTool: 'نافذة «{0}» — {1}. {2}', altSet: 'شاشة «{0}» وعلى كل إعداد فيها رقم يقابل شرحه بجانبها.'
   } : {
@@ -62,6 +63,7 @@
     setHow: 'Where are the settings?', where: 'Where:', pinHint: 'Each number on the picture matches its explanation here',
     slide: 'slide', light: 'Light mode', dark: 'Dark mode',
     toc: 'Contents', tocSub: 'Every category and tool in one place — click any line to jump to its slide; the number beside it is the slide number.',
+    news: 'What is new', newsSub: 'The new tools and what changed in the others. Click any card for the full explanation.',
     mainView: 'Main view', views: 'Tool screens', beta: 'Beta',
     altTool: 'The “{0}” window — {1}. {2}', altSet: 'The “{0}” screen, with a number on each setting that matches its explanation beside it.'
   };
@@ -229,6 +231,13 @@
   goBtn.type = 'button';
   goBtn.addEventListener('click', function () { go(1); });
   hin.appendChild(goBtn);
+  var NEWS = window.SYF_GUIDE_NEW || [];
+  if (NEWS.length) {
+    var nBtn = el('button', 's-go s-go2', UI.news);
+    nBtn.type = 'button';
+    nBtn.addEventListener('click', jumpTo('new'));
+    hin.appendChild(nBtn);
+  }
   var stats = el('div', 's-stats');
   [[TOOLS.length, UI.tools], [CATS.length, UI.cats], [SETS.length, UI.sets]].forEach(function (x) {
     var sp = el('span'); sp.appendChild(el('b', null, String(x[0]))); sp.appendChild(document.createTextNode(x[1])); stats.appendChild(sp);
@@ -269,6 +278,12 @@
     return b;
   }
   var tn = 0;
+  if (NEWS.length) {
+    var nbox = el('div', 's-toc-cat');
+    nbox.style.setProperty('--i', tn++);
+    tocRow(nbox, 's-toc-h', el('span', 'ic s-toc-emo', '★'), UI.news, 'new');
+    tcols.appendChild(nbox);
+  }
   CATS.forEach(function (cat) {
     var mine = TOOLS.filter(function (t) { return t.cat === cat.id; });
     if (!mine.length) return;
@@ -298,6 +313,38 @@
   }
   tin.appendChild(tcols);
   var ot = el('option', null, UI.toc); ot.value = 'toc'; jump.appendChild(ot);
+
+  /* ================= what is new (v1.0.77) ================= */
+  if (NEWS.length) {
+    var ns = slide('s-news', 'new', null, UI.news);
+    delete ns.dataset.cat;
+    var nin = wash(ns, null), nh = el('div', 's-list-h'), nIc = el('span', 's-emoji', '★'), ni = 0;
+    nIc.setAttribute('aria-hidden', 'true');
+    nh.appendChild(nIc);
+    nh.appendChild(el('h2', null, UI.news));
+    nin.appendChild(rise(nh, 0));
+    nin.appendChild(rise(el('p', 's-what', UI.newsSub), 1));
+    NEWS.forEach(function (g) {
+      nin.appendChild(rise(el('h3', 's-new-h', AR ? g.ar : g.en), 2));
+      var box = el('div', 's-cards');
+      g.items.forEach(function (x) {
+        var isSet = x[0].slice(0, 4) === 'set-', key = isSet ? x[0].slice(4) : x[0];
+        var src = (isSet ? SETS : TOOLS).filter(function (o) { return o.id === key; })[0];
+        if (!src) return;
+        var b = el('button', 's-card s-new'), nm = el('span', 's-new-n');
+        b.type = 'button';
+        b.style.setProperty('--i', ni++);
+        nm.appendChild(isSet ? el('span', 'ic', src.icon) : icon(tm(key).icon));
+        nm.appendChild(document.createTextNode(src[LANG].n));
+        b.appendChild(nm);
+        b.appendChild(el('span', 's-new-w', AR ? x[1] : x[2]));
+        b.addEventListener('click', jumpTo(isSet ? x[0] : 'tool-' + key));
+        box.appendChild(b);
+      });
+      nin.appendChild(box);
+    });
+    var on = el('option', null, UI.news); on.value = 'new'; jump.appendChild(on);
+  }
 
   /* ================= categories and tools ================= */
   CATS.forEach(function (cat) {
@@ -640,14 +687,14 @@
 
   /* v0.227.9 — «?» on ANY tool window lands on that tool's explanation. `#tool-<id>` may name
      a tool with no slide of its own: one merged into another (SYF_GUIDE_FOLD: screenshot →
-     capbar's slide), an AI site link (claude → lnk-claude), a calculator page of «finance»,
+     capbar's slide), an AI site link (claude → lnk-claude), a calculator page of «حاسبة»,
      an eager stub (formfillnow), a tab that left the shelf (stopwatch → timer). Those reach
      their host slide; an id still unknown opens the contents, never the cover. */
   var GUIDE_HOST = {
     formfillnow: 'formfill', pdfword: 'pdfcompress', stopwatch: 'timer', alarm: 'alerts', reminders: 'alerts',
-    discount: 'finance', 'salary-ksa': 'finance', 'sales-commission': 'finance', 'profit-margin': 'finance',
-    'compound-return': 'finance', overtime: 'finance', percentage: 'finance', 'investment-roi': 'finance', loan: 'finance',
-    'vat-penalty-uae': 'finance', 'corporate-tax-uae': 'finance', 'eos-gratuity-uae': 'finance', 'eos-ksa': 'finance'
+    notepad: 'notes', finance: 'calc', tax: 'calc', discount: 'calc', 'salary-ksa': 'calc', 'sales-commission': 'calc', 'profit-margin': 'calc',
+    'compound-return': 'calc', overtime: 'calc', percentage: 'calc', 'investment-roi': 'calc', loan: 'calc',
+    'vat-penalty-uae': 'calc', 'corporate-tax-uae': 'calc', 'eos-gratuity-uae': 'calc', 'eos-ksa': 'calc'
   };
   function slideFor(hash) {
     if (byId[hash] != null) return byId[hash];

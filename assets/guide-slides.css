@@ -280,6 +280,7 @@ kbd {
   transition: background-color .18s;
 }
 .s-go:hover { background-color: var(--brand-2); }
+.s-go2 { margin-inline-start: 10px; background: transparent; border: 1px solid rgba(238, 246, 242, .55); color: #eef6f2; }
 .s-stats { margin-top: 22px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; color: #a9bfb6; font-size: 14px; }
 .s-stats b { color: #fff; font-family: 'SYF Head', sans-serif; font-size: 20px; margin-inline-end: 5px; }
 .s-hint { margin-top: 18px; font-size: 12px; color: rgba(238, 246, 242, .5); }
@@ -348,6 +349,13 @@ kbd {
 .s-card-steps { margin: 6px 0 0; padding-inline-start: 18px; font-size: 12.5px; line-height: 1.6; color: var(--ink); }
 .s-card-steps li { margin: 2px 0; }
 .s-card small { display: inline-block; margin-top: 6px; font-size: 12px; direction: ltr; color: var(--acc); font-weight: 700; }
+.s-new { font: inherit; color: inherit; text-align: start; cursor: pointer; display: block; }
+.s-new:hover { border-color: var(--acc); }
+.s-new:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.s-new-h { margin: 16px 0 8px; font-size: 17px; color: var(--acc); }
+.s-new-n { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.s-new-n .ic { width: 28px; height: 28px; padding: 5px; border-radius: 8px; background: color-mix(in oklab, var(--acc) 14%, var(--card)); flex: none; display: grid; place-items: center; }
+.s-new-w { display: block; font-size: 14px; line-height: 1.7; color: var(--mut); }
 .on .s-card { animation: s-rise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(200ms + var(--i) * 55ms); }
 
 /* ===== bottom controls ===== */
@@ -412,3 +420,13 @@ kbd {
   .s-long .s-steps li { font-size: 10.5px; line-height: 1.45; padding: 4px 8px; padding-inline-start: 36px; }
   .s-long .s-steps li::before { top: 4px; width: 20px; height: 20px; font-size: 10px; }
 }
+
+/* v1.0.59 — the tools' drawn icons (guide-meta.js, class syf-i2): one drawing in the ink of its
+   place. --xc is the detail cut out of the mass, so it takes the colour behind the icon. */
+.syf-i2 { --xc: var(--acc); }
+.syf-i2 .xa { fill: currentColor; } .syf-i2 .xb { fill: currentColor; fill-opacity: .5; } .syf-i2 .xc { fill: var(--xc); }
+.syf-i2 :is(.xas, .xbs, .xcs) { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.syf-i2 .xas { stroke: currentColor; } .syf-i2 .xbs { stroke: currentColor; stroke-opacity: .5; } .syf-i2 .xcs { stroke: var(--xc); }
+.s-toc-t .syf-i2 { --xc: var(--card); }
+.s-mark .syf-i2 { --xc: var(--bg); }
+.s-cell .syf-i2 { --xc: #1d3a31; }

@@ -31,6 +31,19 @@
 
   window.SYF_GUIDE_SETTINGS = [
 
+    g('setup', '🧭', ['الإعداد بعد التثبيت', 'تفتح وحدها مرة واحدة بعد تثبيت الإضافة. لفتحها لاحقًا: ⚙ ← «الإعدادات» ← عام ← «أعد الإعداد»'], ['Setup after installing', 'Opens by itself once after you install the extension. Later: ⚙ → “Settings” → General → “Run setup again”'], [
+      ['اللغة', 'العربية أو English. يُحفظ كل جواب عند الضغط على «التالي»، ويبقى على جهازك.',
+       'Language', 'Arabic or English. Each answer is saved when you press “Next” and stays on your device.'],
+      ['البلد', 'يضبط رمز الهاتف والعملة وطريقة حساب مواقيت الصلاة.',
+       'Country', 'Sets the phone code, the currency and the prayer time method.'],
+      ['الأدوات الإسلامية', '«لا» تخفي زرّها من الشريط وتوقف الأذان والتذكيرات. وإن تخطّيت الإعداد تبقى مفعّلة.',
+       'Islamic tools', '“No” hides their button and stops the adhan and the reminders. If you skip the setup they stay on.'],
+      ['المدينة', 'لا يُرفع الأذان حتى تختارها. لا يظهر السؤال إذا أخفيت الأدوات الإسلامية أو اخترت «بلد آخر».',
+       'City', 'There is no adhan until you choose one. The question is left out if you hide the Islamic tools or choose “Another country”.'],
+      ['أدوات المطوّرين', 'مخفية حتى تفعّلها. وبعدها تظهر قائمة أدواتك، وبجانب كل أداة زر «فيديو».',
+       'Developer tools', 'Hidden until you turn them on. Then you see the list of your tools, with a “Video” button beside each one (the videos are in Arabic).']
+    ]),
+
     g('gen', '⚙', ['عام', RAIL_AR + ' ← عام (القسم الأول، يفتح افتراضيًا)'], ['General', RAIL_EN + ' → General (the first section, open by default)'], [
       ['اللغة — Language', 'العربية أو English. يقلب اتجاه الواجهة، ويغلق النوافذ المفتوحة، ويعيد بناء الشريط. أول تثبيت يخمّنها من لغة متصفّحك ويسألك مرّة.',
        'Language', 'Arabic or English. Flips the interface direction, closes open windows and rebuilds the bar. A fresh install guesses from your browser language and asks you once.'],
@@ -106,8 +119,8 @@
     ]),
 
     g('bar', '🧭', ['الشريط', RAIL_AR + ' ← المظهر ← الشريط'], ['Bar', RAIL_EN + ' → Appearance → Bar'], [
-      ['موضع الشريط', 'يمين أو يسار أو أعلى أو أسفل الشاشة. الافتراضي: يمين.',
-       'Bar position', 'Right, left, top or bottom of the screen. Default: right.'],
+      ['موضع الشريط', 'يمين أو يسار أو أعلى أو أسفل الشاشة. الافتراضي: أسفل، ومن اختار جهة من قبل تبقى له. وعندما يكون في الأسفل تُترك مسافة في آخر الصفحة فلا يغطي شيئًا منها.',
+       'Bar position', 'Right, left, top or bottom of the screen. Default: bottom; a side you chose before stays. At the bottom, a space is left at the end of the page so that the bar covers nothing.'],
       ['حجم الأيقونات', 'من 100% إلى 220% (الافتراضي 120%). إن لم تتّسع الشاشة يُعرض أكبر حجم ممكن ويقترح إخفاء فئة.',
        'Icon size', 'From 100% to 220% (default 120%). If the screen cannot fit it, the largest size that fits is used and hiding a category is suggested.'],
       ['الشفافية', 'من 35% إلى 100% — شفافية الشريط فوق الصفحة.',
@@ -131,8 +144,12 @@
        'Custom colour', 'Pick any colour from the picker — the interface recolours as you drag and saves when you let go — or type its code in the field beside it, e.g. #e11d48 (with or without #). A wrong code is marked red and not saved.'],
       ['نمط الأزرار', 'خمسة عشر نمطًا: صلب، زجاجي، ثلجي، زجاج سائل، محدّد، داكن، واضح، نيون، متدرّج، هادئ، ناعم بارز، مجسّم، دائري، بسيط، ذهبي — شكل رسم أزرار الشريط. «ثلجي» أو «واضح» أوضح على المواقع المزدحمة.',
        'Button style', 'Fifteen styles: solid, glass, frosted, liquid glass, outlined, dark, clear, neon, gradient, tonal, soft 3D, 3D key, round, minimal, gold — how the bar\'s buttons are drawn. “Frosted” or “clear” read better on busy sites.'],
-      ['الهوية الإسلامية', 'شكل نوافذ الأدوات الإسلامية وحدها: «الحالي» (الافتراضي)، أو «أندلسية»، أو «عثمانية (إزنيق)»، أو «مملوكية»، أو «حجازية» — ألوان وزخارف وخطّ عناوين لكل هوية. لا يتغيّر شكل بقية الأدوات.',
-       'Islamic identity', 'The look of the Islamic tools\' windows only: “Current” (default), “Andalusian”, “Ottoman (Iznik)”, “Mamluk” or “Hijazi” — each with its colours, ornament and heading font. The other tools keep their look.'],
+      ['شكل أزرار التصنيفات', 'أربعة أشكال لأزرار الشريط الرئيسية: «لون الشريط» (الافتراضي، ويتبع اللون ونمط الأزرار)، أو «لون لكل تصنيف»، أو «أبيض بلونين»، أو «أخضر وذهبي». الثلاثة الأخيرة ألوانها ثابتة. يسري الشكل على وضع العمل أيضًا.',
+       'Category buttons', 'Four faces for the bar\'s main buttons: “Bar colour” (default, follows the colour and the button style), “A colour each”, “White, two-tone” or “Green and gold”. The last three have fixed colours. Work Mode wears the same face.'],
+      ['شكل أيقونات الأدوات', 'خمسة أشكال: «لونان» (الافتراضي)، أو «بلاطة ملوّنة»، أو «خطوط رفيعة»، أو «أخضر وذهبي»، أو «الشكل السابق». لكل قسم لونه، وتسري على الشريط والبحث ونوافذ الأدوات ووضع العمل. شعارات الشركات تبقى كما هي.',
+       'Tool icons', 'Five looks: “Two-tone” (default), “Colour tile”, “Thin lines”, “Green and gold” or “Previous look”. Each category has its own colour; the look covers the bar, the search, the tool windows and Work Mode. Company logos stay the same.'],
+      ['الهوية الإسلامية', 'شكل نوافذ الأدوات الإسلامية وحدها: «القوس» (الافتراضي)، أو «الكلاسيكي» (الشكل السابق)، أو «أندلسية»، أو «عثمانية (إزنيق)»، أو «مملوكية»، أو «حجازية» — ألوان وزخارف وخطّ عناوين لكل هوية. لا يتغيّر شكل بقية الأدوات.',
+       'Islamic identity', 'The look of the Islamic tools\' windows only: “Arch” (default), “Classic” (the look before it), “Andalusian”, “Ottoman (Iznik)”, “Mamluk” or “Hijazi” — each with its colours, ornament and heading font. The other tools keep their look.'],
       ['شكل أزرار النافذة', '«مع فاصل» (الافتراضي: أزرار النافذة ثم خطّ ثم أزرار الأداة)، أو «بدون فاصل»، أو «إشارات ماك» (دوائر حمراء وصفراء وخضراء).',
        'Window buttons', '“With divider” (default: the window buttons, a hairline, then the tool buttons), “No divider”, or “Mac lights” (red, yellow and green dots).'],
       ['شكل القائمة الجانبية', 'شكل قائمة نافذة الإعدادات نفسها: «أيقونات + عمود» (الافتراضي)، أو «قائمة بعناوين»، أو «لوحة ملوّنة». يتغيّر فورًا.',
@@ -256,6 +273,7 @@
      v0.210.0 (phase 22): every screen re-shot (Arabic + English) and re-measured. The tools
      screen is shot with the categories folded, so the tool switch, ⌨ and ★ have no pin. */
   var PINS = {
+    setup:   [null, [83.8, 22.4, 1], null, null, null],
     gen:     [[68.2, 43.2, 1], [45.9, 57.4, 1], [76.3, 75.4], [73.7, 94], [75, 14.5, 1], [66.5, 24, 1], [76.3, 35.9]],
     tools:   [[51, 30.6], null, [9.9, 30.6], null, null, [77.2, 16.4, 1], [55.6, 23.1], [11.9, 23.1]],
     links:   [[55.1, 33.5], [13.2, 57.6, 1], [32.7, 64.1]],
@@ -263,7 +281,7 @@
     mine:    [[6.9, 18.8], [42.8, 27.1], [52.3, 90], [17.2, 61.5], null],
     win:   [[6.1, 5.8], [44.5, 5.8], [30.5, 5.8], [37.5, 5.8], [13.2, 5.8], [20.2, 5.8], [51.6, 5.8]],
     bar:     [[49.9, 11.9, 1], [49.2, 21, 1], [54, 31.1, 1], [51.9, 38.6, 1], [46, 50.9, 1], [14.6, 95.9, 1], null, [42, 64.2, 1]],
-    colors:  [[56.9, 12.5, 1], [45, 24.2, 1], [53, 29.8, 1], [48.7, 53.2, 1], [47.7, 70.5, 1], [44.6, 79.4, 1], [34.5, 88.6, 1]],
+    colors: [[56.9,8.9,1],[45.7,17.3,1],[53.3,21.4,1],[47.4,37.5,1],[47.7,55.1,1],[50.4,72.1,1],[49.7,84.2,1],[48.1,90.4,1],[38.5,96.8,1]],
     fonts:   [[51.5, 18, 1], [9.9, 58.5], [29.3, 86.9, 1], [52.1, 73.7, 1]],
     /* v1.0.41 — items 7-9 (weather) came after this picture: no pin until set-clock is re-shot */
     clock:   [[35.9, 19.4, 1], [56, 34.3, 1], [52.5, 53.9, 1], [51.2, 73.6, 1], [50.8, 87.3, 1], [10.5, 23.6, 1], null, null, null],
@@ -278,12 +296,13 @@
      (its right edge). An item missing here falls back to the Arabic pin mirrored (100 − x),
      which is right for a mirrored layout such as the window head (units). */
   var PINS_EN = {
+    setup:   [null, [27.2, 20.8, 1], null, null, null],
     gen:     [[25.2, 41.3, 1], [68, 56.6, 1], [25.9, 77.6], [24, 94.5], [27.9, 13.2, 1], [32.4, 24.2, 1], [26.8, 34.8]],
     tools:   [[49, 35.5], null, [90.1, 35.5], null, null, [22.8, 14.9, 1], [46, 23.7], [47.5, 28.6]],
     links:   [[45.2, 32.5], [96.2, 56.3, 1], [67.3, 62.6]],
     win:     [[93.9, 5.9], [55.5, 5.9], [69.5, 5.9], [62.5, 5.9], [86.8, 5.9], [79.8, 5.9], [48.4, 5.9]],
     bar:     [[50.3, 11.4, 1], [47.2, 20, 1], [46.3, 31.6, 1], [50.6, 38.9, 1], [61.9, 50.1, 1], [88.2, 95.5, 1], null, [62.4, 62.8, 1]],
-    colors:  [[45.2, 12.2, 1], [57.7, 23.7, 1], [50.4, 29.2, 1], [53.4, 51.4, 1], [54.3, 68, 1], [53.9, 76.5, 1], [61.5, 85.3, 1]],
+    colors: [[45.2,8.6,1],[57.7,16.8,1],[50.4,20.8,1],[55.5,36.5,1],[48.4,55,1],[53.4,72.9,1],[54.3,84.6,1],[53.9,90.7,1],[61.5,96.9,1]],
     fonts:   [[51.9, 17.8, 1], [89.8, 58.6], [73.5, 86.8, 1], [47.2, 73.9, 1]],
     clock:   [[70.3, 19.4, 1], [43.5, 37.5, 1], [52.1, 56.1, 1], [50.4, 74.7, 1], [50.1, 87.8, 1], [92.3, 25.2, 1], null, null, null],
     /* no English shot of «تصنيفاتي» yet: the page shows the Arabic picture, so the same (unmirrored) pins */

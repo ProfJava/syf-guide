@@ -17,7 +17,7 @@
   /* key = videos/<key>.mp4 · tools = guide tool ids · cats = extra category slides */
   var VIDEOS = [
     { key: 'islam30', t: 'الأدوات الإسلامية', d: '20.9', tools: ['quran', 'qradio', 'prayer', 'athkar', 'wird', 'hifz', 'kids', 'occasions', 'hijri'] },
-    { key: 'calc30', t: 'الحاسبات', d: '19.8', tools: ['calc', 'finance', 'money', 'tax', 'units', 'currency'] },
+    { key: 'calc30', t: 'الحاسبات', d: '19.8', tools: ['calc', 'money', 'units', 'currency'] },
     { key: 'notes30', t: 'الملاحظات والنصوص', d: '20.1', tools: ['notes', 'clipboard', 'textdiff', 'counter', 'translate', 'voice', 'sam-ai'] },
     { key: 'docs30', t: 'Word وإكسيل وPowerPoint', d: '21.1', tools: ['docedit', 'sheetview', 'slidesedit'] },
     { key: 'office30', t: 'أدوات المستندات', d: '19.6', tools: ['mailwriter', 'mdview', 'ziptool', 'ocr', 'whiteboard', 'phones'] },
@@ -34,7 +34,7 @@
     { key: 'github30', t: 'شريط GitHub', d: '18.8', tools: ['ghbar'] },
     { key: 'identity30', t: 'الهوية الإسلامية', d: '19.7', tools: ['prayer', 'athkar'] },
     { key: 'salawat30', t: 'الصلاة على النبي ﷺ', d: '19.1', tools: ['salawat'] },
-    { key: 'write30', t: 'اكتب أسرع: المفكّرة واللاصقة', d: '20.4', tools: ['notepad', 'sticky', 'kbswap'] },
+    { key: 'write30', t: 'اكتب أسرع: المفكّرة واللاصقة', d: '20.4', tools: ['sticky', 'kbswap'] },
     { key: 'read30', t: 'الصفحة كما تريدها', d: '17.6', tools: ['display', 'watch', 'sessions', 'ctxmenu', 'devviewport'] },
     { key: 'rail30', t: 'الشريط بين يديك', d: '18.2', tools: ['appmode', 'railtoggle', 'closeall', 'edgepeek'] },
     { key: 'youtube30', t: 'يوتيوب+ والحالات', d: '18.6', tools: ['ytplus', 'status'] },
